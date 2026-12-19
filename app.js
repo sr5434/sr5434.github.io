@@ -1,27 +1,15 @@
 'use strict';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionButton = document.querySelector('#motion');
-let motionPaused = reducedMotion.matches;
-
 function updateMotion() {
-  motionButton.textContent = motionPaused ? 'Enable motion' : 'Pause motion';
-  motionButton.setAttribute('aria-pressed', String(motionPaused));
-  document.documentElement.classList.toggle('motion-off', motionPaused);
-  document.querySelector('#field').setAttribute('aria-disabled', String(motionPaused));
+  const reduced = reducedMotion.matches;
+  document.documentElement.classList.toggle('motion-off', reduced);
+  document.documentElement.classList.toggle('js-motion', !reduced);
+  document.querySelector('#field').setAttribute('aria-disabled', String(reduced));
 }
 
 updateMotion();
-if (!motionPaused) document.documentElement.classList.add('js-motion');
-
-motionButton.addEventListener('click', () => {
-  motionPaused = !motionPaused;
-  updateMotion();
-});
-reducedMotion.addEventListener('change', event => {
-  motionPaused = event.matches;
-  updateMotion();
-});
+reducedMotion.addEventListener('change', updateMotion);
 
 const revealObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
@@ -65,7 +53,7 @@ lensButtons.forEach(button => button.addEventListener('click', () => {
   archiveHighlight.textContent = lens.title;
   archiveHighlight.style.background = lens.color;
   lensCopy.textContent = lens.description;
-  if (!motionPaused) {
+  if (!reducedMotion.matches) {
     archiveHighlight.animate?.([
       { clipPath: 'inset(0 100% 0 0)' },
       { clipPath: 'inset(0 0 0 0)' },

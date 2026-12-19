@@ -1,7 +1,7 @@
 :root {
   --orange:#ee602e
 }
-.pill,.tag,.motion,.archive-controls button,.model-tech span,.lattice-caption button {
+.pill,.tag,.archive-controls button,.model-tech span,.lattice-caption button {
   border-radius:3px
 }
 .eyebrow,.model-label,.tag,.model-tech,.edition,.demo-note,.download-counter>span {

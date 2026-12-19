@@ -37,7 +37,7 @@ const lenses = [
   { title: 'Chinese surnames appeared less often in 1910 than in 1900.', description: 'When we read some of the articles, we saw a shift from coverage of the Boxer Rebellion to local news.', color: '#cdddc7' },
   {
     title: 'We found no abrupt shift around the Chinese Exclusion Act.',
-    description: 'The share of names matching Chinese surnames didn’t change much around the passage of the act, possibly because the Act was the culmination of discriminatory policies dating back to the late 1840s.',
+    description: 'The share of names matching Chinese surnames didn’t change much around the passage of the Act, possibly because it was the culmination of discriminatory policies dating back to the late 1840s.',
     color: '#e3cebc',
   },
 ];

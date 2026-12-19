@@ -943,8 +943,9 @@ footer {
     gap:25px;
     flex-wrap:wrap
   }
-  footer span:nth-child(2) {
-    display:none
+  footer .email {
+    order:1;
+    flex-basis:100%
   }
 }
 @media(max-width:440px) {
@@ -1288,9 +1289,12 @@ html.motion-off {
   .flow-layer-controls .flow-timeline { align-items:stretch; flex-direction:column; gap:12px }
   .flow-layer-controls .flow-timeline button { align-self:start }
 }
-@media(max-width:380px) {
+@media(max-width:500px) {
   header { height:auto; padding-block:14px; flex-wrap:wrap; gap:12px }
-  header nav { order:3; width:100%; justify-content:space-between }
+  header nav { order:3; width:100%; justify-content:space-between; gap:8px; flex-wrap:wrap }
+  footer { gap:12px }
+}
+@media(max-width:380px) {
   .archive-visual { padding-inline:12px }
   .archive-controls { flex-wrap:wrap }
 }

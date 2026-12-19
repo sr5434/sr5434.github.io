@@ -1,11 +1,302 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5f2"><meta name="description" content="Samir Rangwalla — research in machine learning, computational physics, and digital humanities. Selected projects, open source, and teaching."><title>Samir Rangwalla — Selected Work</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><script src="live-demos.js" defer></script><link rel="stylesheet" href="llm-demo.css"><script src="llm-demo.js" defer></script><script src="download-counter.js" defer></script><link rel="stylesheet" href="cinematic.css"><script src="cinematic.js" defer></script><link rel="stylesheet" href="h2-3d.css"><script defer src="h2-geometry.js"></script><script defer src="h2-3d.js"></script><link rel="stylesheet" href="experiments.css"><script defer src="experiments.js"></script></head>
-<body><a class="skip" href="#work">Skip to projects</a><header><a class="wordmark" href="#">Samir Rangwalla<span>Research & engineering</span></a><nav aria-label="Main"><a href="#work">Selected work</a><a href="#about">About</a><a href="https://github.com/sr5434" target="_blank" rel="noopener">GitHub</a></nav><button id="motion" class="motion" aria-pressed="false">Pause motion</button></header>
-<main><section class="hero"><div class="hero-top"><span class="eyebrow">Independent research / Bridgewater, NJ</span><span class="edition">Selected work · 2025–2026</span></div><h1>Curiosity,<br>made <em>concrete.</em></h1><div class="hero-bottom"><p>I’m Samir. I build models, investigate patterns,<br class="desktop"> and write code to understand how things work.</p><a class="pill" href="#work">Explore the work</a></div><div class="hero-art"><canvas id="field" aria-label="Animated illustrative mathematical wave field"></canvas><div class="art-caption"><span>From a question to a model.</span><span>Move your cursor to perturb the field<br></span></div></div></section>
-<section class="intro wrap" id="work"><div class="eyebrow">Selected investigations</div><h2>Different questions.<br>The same urge to <em>understand.</em></h2><p>From two centuries of newspapers to the energy of a molecule. A selection of projects at the intersection of machine learning, science, and the humanities.</p></section>
-<section class="history wrap project" id="history"><div class="section-head"><span class="eyebrow">Machine learning × humanities</span><span class="tag">Accepted · CHR 2027</span></div><div class="split"><div class="project-copy reveal"><h2>Reading between<br>two centuries<br>of headlines.</h2><p>How did American newspapers’ coverage of East Asians change from 1770 to 1960?</p><p class="muted">As first author, I conducted the programming, experiments, and analysis for a peer-reviewed paper accepted for publication and presentation at Computational Humanities 2027, University of Manchester.</p><a class="text-link" href="https://github.com/sr5434/asian_coverage_us_newspapers" target="_blank" rel="noopener">Explore the reproduction package</a><details><summary>Behind the research</summary><p>Three lenses: surname-match rates, syntactic context, and lexical associations. The public reproduction package includes 19 fine-tuned BERT-Tiny checkpoints and scripts to regenerate figures and validate results. I found my mentor and coauthor through roughly 200 cold emails.</p></details></div><div class="archive-visual reveal"><div class="paper"><div class="paper-date">AMERICAN PRINT MEDIA · 1770–1960</div><div class="paper-title">The Archive</div><div class="paper-rule"></div><h3>A changing record<br>of representation.</h3><div class="paper-columns"><div></div><div></div><div></div></div><div class="paper-highlight" id="archive-highlight">Names become measurable signals.</div><div class="paper-columns short"><div></div><div></div><div></div></div><span class="paper-note"></span></div><div class="archive-controls" role="group" aria-label="Research lenses"><button class="active" data-lens="0" aria-pressed="true">Names</button><button data-lens="1" aria-pressed="false">Context</button><button data-lens="2" aria-pressed="false">Associations</button></div><p id="lens-copy">Track surname matches across the historical corpus.</p></div></div></section>
-<section class="llm project" id="language"><div class="wrap"><div class="section-head"><span class="eyebrow">Language modeling / In progress</span><span class="tag">Built from scratch</span></div><div class="split"><div class="reveal"><h2>A billion parameters.<br>A lot of persistence.</h2><p class="lead">Pretraining a 1.5-billion-parameter language model using free, publicly available compute.</p><p class="muted">Making a large training run fit meant working through memory constraints with FSDP, Muon, and mixed precision on Kaggle TPUs.</p><details><summary>The data matters, too</summary><p>I curated a 36-billion-token dataset for learning efficiency and sent 35 cold emails to license material, including contributions from academics at Princeton, Caltech, and MIT, and the Dwarkesh Patel podcast.</p></details></div><div class="model-visual reveal"><div class="model-label">PRETRAINING SNAPSHOT <span>DEC 2026</span></div><div class="big-number">1.5<span>B</span></div><div class="model-sub">learnable parameters</div><div class="token-grid" aria-hidden="true"></div><div class="progress-label"><strong>~60% complete</strong><span>36B token target</span></div><div class="model-tech"><span>FSDP</span><span>Muon</span><span>Mixed precision</span></div></div></div></div></section>
-<section class="physics" id="physics"><div class="physics-sticky"><div class="wrap"><div class="section-head"><span class="eyebrow">Computational physics</span><span class="tag">Physics-informed neural networks</span></div><div class="physics-heading"><h2>Learning the rules<br>of a <em>molecule.</em></h2><p>A neural network that learns from the Schrödinger equation. An energy surface that connects quantum behavior to macroscopic properties.</p></div><div class="h2-explorer" id="h2-explorer"><div class="h2-toolbar"><label>View <select id="h2-view"><option value="surface">Density surface</option><option value="cloud">Particle cloud</option><option value="slice">Cross-section</option></select></label><button id="h2-play" class="pill">Pause rotation</button><button id="h2-reset" class="pill">Reset view</button></div><div class="h2-stage"><canvas id="h2-space" tabindex="0" aria-label="Rotatable 3D hydrogen molecule. Drag or use arrow keys to rotate; plus and minus to zoom."></canvas><div class="h2-overlay"><span id="h2-scene-label">H₂ / ELECTRONIC STRUCTURE</span><span>Drag blue electron · Shift-drag for depth</span></div></div><div class="h2-detail-controls"><label id="h2-density-label">Density threshold <output id="h2-density-value">12% of peak</output><input id="h2-density" type="range" min="2" max="70" value="12" aria-label="Density threshold"></label><label id="h2-slice-label" hidden>Slice z <output id="h2-slice-value">0.00 a₀</output><input id="h2-slice" type="range" min="-2.75" max="2.75" step="0.05" value="0" aria-label="Cross-section z position"></label></div><div id="h2-cloud-controls" class="demo-controls"><button id="h2-load" class="pill">Load 3D wavefunction · 0.4 MB</button><label>Electron drag <select id="h2-drag-mode"><option value="plane">Across view</option><option value="depth">Into / out of view</option></select></label><button id="h2-electron-reset" class="pill">Reset electron</button></div><div class="h2-electron-coordinates" aria-label="Second electron coordinates"><label>X <output id="h2-x-value">0.00 a₀</output><input id="h2-x" aria-label="Electron X position" type="range" min="-3" max="3" step="0.01" value="0" disabled></label><label>Y <output id="h2-y-value">1.00 a₀</output><input id="h2-y" aria-label="Electron Y position" type="range" min="-3" max="3" step="0.01" value="1" disabled></label><label>Z <output id="h2-z-value">0.00 a₀</output><input id="h2-z" aria-label="Electron Z position" type="range" min="-3" max="3" step="0.01" value="0" disabled></label></div><p id="h2-status" role="status" aria-live="polite">Two nuclei, one learned wavefunction.</p><p id="h2-caption" class="demo-note">3D conditional |ψ|² · R = 1.4 a₀ · electron 2 held at the blue marker.</p></div><div class="physics-links"><a class="text-link" href="https://github.com/sr5434/pinns" target="_blank" rel="noopener">Explore the code</a><p>Specific heat capacity: ~2.1% error <span>·</span> Zero-point energy: ~4.6% error</p></div></div></div></section>
-<section class="flows wrap project"><div class="split"><div class="lattice-art live-demo" data-demo="flow"><div class="live-canvas"><canvas aria-label="Plaquette values sampled by the trained U(1) gauge flow"></canvas><div class="demo-placeholder">From uniform link angles to a gauge field</div></div><div class="demo-controls"><button class="pill">Load U(1) model · 5.5 MB</button><label>Random seed<input type="number" min="0" max="4294967295" step="1" value="42" disabled></label></div><p role="status" aria-live="polite">Generate a fresh lattice sample on your device.</p><p class="demo-note">Trained compact U(1) gauge flow · 8 × 8 periodic lattice · 32 coupling layers. Uniform base → learned gauge field. Each cell shows the cosine of its plaquette angle. </p></div><div class="reveal"><span class="eyebrow">Normalizing flows</span><h2>A different way<br>to sample a universe.</h2><p>Training invertible neural networks to sample lattice field theories, including quantum electrodynamics and SU(2) Yang–Mills.</p><p class="muted">Working in 1+1 dimensions kept experiments within hardware limits. I compared the learned samplers with Metropolis–Hastings baselines.</p><div class="inline-stat"><strong>&lt;0.025</strong><span>Plaquette-histogram total variation distance<br>across all models</span></div><a class="text-link" href="https://github.com/sr5434/normalizing_flows_qft" target="_blank" rel="noopener">Explore the experiments</a></div></div></section>
-<section class="practice wrap" id="practice"><div class="section-head"><h2>Beyond the model.</h2><span class="eyebrow">Building / contributing / teaching</span></div><article class="work-row reveal"><div class="row-label">Open source</div><div><h3>Small fixes. Deep in the engine.</h3><p>Ten core bug fixes in QuickJS-NG, from crashes and use-after-free vulnerabilities to JavaScript standards conformance. A top-10 contributor among roughly 150 contributors.</p><a id="npm-download-counter" class="download-counter" href="https://www.npmjs.com/package/quickjs-wasi" target="_blank" rel="noopener"><strong class="estimated-counter" aria-label="Estimated downloads today">—</strong><span>Downloads today</span><span class="download-rate" hidden></span><span role="status" hidden></span></a><a class="text-link" href="https://github.com/quickjs-ng/quickjs/pulls?q=is%3Apr+author%3Asr5434" target="_blank" rel="noopener">View contributions</a></div><div class="row-metric">10<span>core bugs fixed</span></div></article><article class="work-row reveal"><div class="row-label">Teaching</div><div><h3>Understanding it well enough to teach it.</h3><p>I co-founded AI and programming classes at Sri Venkateswara Temple in Bridgewater, co-developed the curriculum, and designed slides and hands-on activities for over 80 students across three classes.</p></div><div class="row-metric">80+<span>students taught</span></div></article><article class="work-row reveal"><div class="row-label">Applied ML</div><div><h3>A description. A missing bag. A match.</h3><p>Bag Finder lets airport staff upload images of lost luggage and travelers search with plain-language descriptions. Built independently with CLIP multimodal embeddings, Next.js, and PostgreSQL.</p><span class="award">3rd place · RidgeHacks 2025</span></div><div class="bag-art" aria-hidden="true"><div></div></div></article></section>
-<section class="about wrap" id="about"><span class="eyebrow">A little context</span><div><h2>I like the part where<br>it doesn’t work.<br><em>Yet.</em></h2><p>I’m Samir Rangwalla, a student and programmer in Bridgewater, New Jersey. My work moves between machine learning, physics, and the humanities, with a common thread: asking a question, building something to investigate it, and checking whether it holds up.</p><a class="pill dark" href="https://github.com/sr5434" target="_blank" rel="noopener">Find me on GitHub</a></div></section></main><footer class="wrap"><span>Samir Rangwalla</span><span>Built on curiosity. Still in progress.</span><a href="#">Back to top</a></footer></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f2">
+    <meta name="description" content="Samir Rangwalla — research in machine learning, computational physics, and digital humanities. Selected projects, open source, and teaching.">
+    <title>Samir Rangwalla</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <script src="download-counter.js" defer></script>
+    <script src="live-demos.js" defer></script>
+    <link rel="stylesheet" href="llm-demo.css">
+    <script src="llm-demo.js" defer></script>
+    <link rel="stylesheet" href="cinematic.css">
+    <script src="cinematic.js" defer></script>
+    <link rel="stylesheet" href="h2-3d.css">
+    <script defer src="h2-geometry.js"></script>
+    <script defer src="h2-3d.js"></script>
+    <link rel="stylesheet" href="experiments.css">
+    <script defer src="experiments.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to projects</a>
+    <header>
+      <a class="wordmark" href="#">Samir Rangwalla</a>
+      <nav aria-label="Main">
+        <a href="#work">Projects</a><a href="#about">About</a><a href="https://github.com/sr5434" target="_blank" rel="noopener">GitHub</a><a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+      <button id="motion" class="motion" aria-pressed="false">Pause motion</button>
+    </header>
+    <main>
+      <div class="opening">
+        <div class="hero-art">
+          <canvas id="field" role="button" tabindex="0" aria-label="Send a ripple through the waves"></canvas>
+          <span class="wave-hint" aria-hidden="true">Tap a wave to send a ripple</span>
+        </div>
+        <section class="hero">
+          <div class="hero-top">
+            <span class="eyebrow">Bridgewater, New Jersey</span>
+          </div>
+          <h1><span>Hi, I’m</span> <em>Samir.</em></h1>
+          <div class="hero-bottom">
+            <p>I’m a junior at Bridgewater-Raritan High School. I like working on AI projects, especially when I have to learn something about another field in the process.</p>
+            <a class="pill" href="#work">See my projects</a>
+          </div>
+        </section>
+        <div class="project-index wrap" id="work">
+          <h2>Projects</h2>
+          <div>
+            <a href="#history">Historical newspapers</a>
+            <a href="#language">Language model</a>
+            <a href="#physics">Hydrogen molecule</a>
+            <a href="#flows">Lattice field theory</a>
+            <a href="#practice">Other projects</a>
+          </div>
+        </div>
+      </div>
+      <section class="history wrap project" id="history">
+        <div class="section-head">
+          <span class="eyebrow">Computational humanities</span><span class="tag">Published · CHR 2027</span>
+        </div>
+        <div class="split">
+          <div class="project-copy reveal">
+            <h2>How did American newspapers cover East Asians?</h2>
+            <p><a class="coauthor-link" href="https://shijia-liu.github.io">Shijia Liu</a> and I looked at American newspapers from 1770 to 1960. One of the first things we had to figure out was how to tell who an article was about.</p>
+            <p class="muted">We started by looking for last names. Of course, two people with the same last name can have entirely different backgrounds, so there’s a limit to what we can infer from a match.</p>
+            <a class="text-link paper-link" href="https://anthology.ach.org/volumes/vol0007/changes-in-the-coverage-of-east-asians-in-historical/" target="_blank" rel="noopener">Paper</a>
+            <a class="text-link" href="https://github.com/sr5434/asian_coverage_us_newspapers" target="_blank" rel="noopener">Code and models</a>
+            <details>
+              <summary>How I got involved and what we did</summary>
+              <p>It took me about 200 cold emails to find my mentor and coauthor, Shijia. I did the programming and analysis, while he refined the scope of the research and helped me navigate the process of publishing. I’ll be presenting our paper as a poster at Computational Humanities Research 2027 in Manchester.</p>
+            </details>
+          </div>
+          <div class="archive-visual reveal">
+            <div class="paper">
+              <div class="paper-date">AMERICAN PRINT MEDIA · 1770–1960</div>
+              <div class="paper-title">The Archive</div>
+              <div class="paper-rule"></div>
+              <h3>What did we find?</h3>
+              <div class="paper-columns">
+                <div></div>
+                <div></div>
+                <div></div>
+              </div>
+              <div class="paper-highlight" id="archive-highlight">Japanese surnames appeared more often in 1950 than in 1940.</div>
+              <div class="paper-columns short">
+                <div></div>
+                <div></div>
+                <div></div>
+              </div>
+              <span class="paper-note"></span>
+            </div>
+            <div class="archive-controls" role="group" aria-label="Newspaper findings">
+              <button class="active" data-lens="0" aria-pressed="true">Names</button><button data-lens="1" aria-pressed="false">Context</button><button data-lens="2" aria-pressed="false">Exclusion Act</button>
+            </div>
+            <p id="lens-copy" aria-live="polite">When we left 1950 out of the analysis, we could no longer detect a shift. It’s hard to tell whether the increase lasted.</p>
+          </div>
+        </div>
+      </section>
+      <section class="llm project" id="language">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Language modeling</span><span class="tag">In progress</span>
+          </div>
+          <div class="split">
+            <div class="reveal">
+              <h2>Training a language model from scratch</h2>
+              <p class="lead">I wanted to see how large of a language model I could train for free. I’m training one with 1.5 billion parameters on Kaggle’s TPUs.</p>
+              <p class="muted">One problem I ran into was that the model, its gradients and the optimizer state all had to fit in memory. I ended up splitting them across the TPUs and storing some of the numbers at a lower precision.</p>
+              <details>
+                <summary>What am I training it on?</summary>
+                <p>Most of the data comes from FineWeb-Edu, The Stack-Edu and Wikipedia. I also sent 35 emails asking for permission to use other material. I ended up getting contributions from academics at Princeton, Caltech and MIT, as well as from the Dwarkesh Patel podcast.</p>
+              </details>
+            </div>
+            <div class="model-visual reveal">
+              <div class="model-label">PRETRAINING SNAPSHOT <span>STEP 840,000</span></div>
+              <div class="big-number">1.5<span>B</span></div>
+              <div class="model-sub">parameters</div>
+              <div class="token-grid" role="img" aria-label="76.5% of the training target"></div>
+              <div class="progress-label">
+                <strong>27.53B tokens</strong><span>36B token target</span>
+              </div>
+              <div class="model-tech">
+                <span>FSDP</span><span>Muon</span><span>Mixed precision</span>
+              </div>
+            </div>
+          </div>
+          <section class="llm-sample-demo" aria-labelledby="llm-sample-title" hidden>
+            <div class="llm-sample-heading">
+              <div>
+                <span class="eyebrow">Selected excerpts · Step 840,000</span>
+                <h3 id="llm-sample-title">What did the model come up with?</h3>
+              </div>
+              <span class="llm-sample-count" aria-live="polite"></span>
+            </div>
+            <p>I gave the model a few lines to finish after it had seen about 27.5 billion tokens. Here are five of my favorite excerpts. The part in green is what I typed.</p>
+            <div class="sample-nav">
+              <label for="llm-prompt-picker">Choose a prompt</label>
+              <div>
+                <button type="button" data-step="-1" aria-label="Previous prompt">←</button>
+                <button type="button" data-step="random">Surprise me</button>
+                <button type="button" data-step="1" aria-label="Next prompt">→</button>
+              </div>
+            </div>
+            <div class="llm-select-wrap"><select id="llm-prompt-picker"></select></div>
+            <div class="llm-output-header"><span>Prompt <i class="llm-prompt-key" aria-hidden="true"></i></span><span>Model excerpt</span></div>
+            <pre class="llm-sample-output" tabindex="0" aria-label="Selected model excerpt"><span class="llm-prompt-text"></span><span class="llm-continuation-text"></span></pre>
+            <!-- <input class="sample-seek" type="range" min="0" value="0" aria-label="Position in saved output"> -->
+            <div class="llm-sample-toolbar">
+              <div>
+                <button type="button" class="llm-replay">Replay</button>
+                <select class="sample-speed" aria-label="Replay speed">
+                  <option value="190">0.5×</option><option selected value="95">1×</option><option value="47">2×</option><option value="24">4×</option>
+                </select>
+                <button type="button" class="llm-show-all" disabled>Skip to end</button>
+              </div>
+              <span class="llm-replay-status" role="status"></span>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="physics" id="physics">
+        <div class="physics-sticky">
+          <div class="wrap">
+            <div class="section-head">
+              <span class="eyebrow">Computational physics</span><span class="tag">Physics-informed neural networks</span>
+            </div>
+            <div class="molecule-intro">
+              <div class="molecule-shot">
+                <canvas id="density-film" aria-hidden="true"></canvas>
+                <div class="physics-heading">
+                  <h2>Simulating a <em>hydrogen molecule</em></h2>
+                  <p>I trained a neural network to approximate the ground state of H₂ by minimizing its energy. It did a little too well. Some of the energies it calculated were lower than the lowest physically possible energy, so I had to adjust the loss function to fix it.</p>
+                </div>
+                <a class="density-link" href="#h2-explorer">Try the model ↓</a>
+                <span class="density-key">H₂ · Electron probability density</span>
+              </div>
+            </div>
+            <details class="hydrogen-story">
+              <summary>How did the issue get fixed?</summary>
+              <p>The model had found a loophole in the way I was calculating its loss. I added penalties for violating physical constraints, including the virial theorem, and stopped rewarding lower energies when the model violated too many of them. I got into AI because I thought it was cool that a model could figure out rules on its own. Somehow I’d ended up writing rules for it.</p>
+            </details>
+            <div class="h2-explorer" id="h2-explorer">
+              <div class="h2-toolbar">
+                <label>View <select id="h2-view"><option value="surface">Density surface</option><option value="cloud">Particle cloud</option><option value="slice">Cross-section</option></select></label><button id="h2-play" class="pill">Pause rotation</button><button id="h2-reset" class="pill">Reset view</button>
+              </div>
+              <div class="h2-stage">
+                <canvas id="h2-space" tabindex="0" aria-label="Rotatable 3D hydrogen molecule. Drag or use arrow keys to rotate; plus and minus to zoom."></canvas>
+                <div class="zoom-controls">
+                  <button id="zoom-out" aria-label="Zoom out">−</button>
+                  <button id="zoom-in" aria-label="Zoom in">+</button>
+                </div>
+                <div class="h2-overlay">
+                  <span id="h2-scene-label">H₂ / ELECTRONIC STRUCTURE</span><span>Drag to rotate · Scroll when focused</span>
+                </div>
+              </div>
+              <div class="h2-presets">
+                <span>Place the blue electron</span>
+                <button data-position="left">Near left nucleus</button>
+                <button data-position="center">Between nuclei</button>
+                <button data-position="right">Near right nucleus</button>
+                <button data-position="above" aria-pressed="true">Above the bond</button>
+              </div>
+              <div class="h2-detail-controls">
+                <label id="h2-density-label">Density threshold <output id="h2-density-value">12% of peak</output><input id="h2-density" type="range" min="2" max="70" value="12" aria-label="Density threshold"></label><label id="h2-slice-label" hidden>Slice z <output id="h2-slice-value">0.00 a₀</output><input id="h2-slice" type="range" min="-2.75" max="2.75" step="0.05" value="0" aria-label="Cross-section z position"></label>
+              </div>
+              <div id="h2-cloud-controls" class="demo-controls">
+                <button id="h2-load" class="pill">Loading H₂ model…</button><label>Electron drag <select id="h2-drag-mode" disabled><option value="plane">Across view</option><option value="depth">Into / out of view</option></select></label><button id="h2-electron-reset" disabled class="pill">Reset electron</button>
+              </div>
+              <div class="h2-electron-coordinates" aria-label="Second electron coordinates">
+                <label>X <output id="h2-x-value">0.00 a₀</output><input id="h2-x" aria-label="Electron X position" type="range" min="-3" max="3" step="0.01" value="0" disabled></label><label>Y <output id="h2-y-value">1.00 a₀</output><input id="h2-y" aria-label="Electron Y position" type="range" min="-3" max="3" step="0.01" value="1" disabled></label><label>Z <output id="h2-z-value">0.00 a₀</output><input id="h2-z" aria-label="Electron Z position" type="range" min="-3" max="3" step="0.01" value="0" disabled></label>
+              </div>
+              <p id="h2-status" role="status" aria-live="polite">Choose a position to see how the density changes.</p>
+              <p id="h2-caption" class="demo-note">The two gold spheres are the nuclei. The orange surface shows where the other electron’s probability density equals the selected fraction of its peak.</p>
+            </div>
+            <div class="physics-links">
+              <a class="text-link" href="https://github.com/sr5434/pinns" target="_blank" rel="noopener">Hydrogen model on GitHub</a>
+              <p>~2.1% error in specific heat capacity <span>·</span> ~4.6% error in zero-point energy</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="flows wrap project" id="flows">
+        <div class="split">
+          <div class="lattice-art live-demo" data-demo="flow">
+            <div class="live-canvas">
+              <canvas tabindex="0" aria-label="Lattice comparison. Select a cell or use the arrow keys to follow it through the layers. Press Escape to clear."></canvas>
+              <div class="demo-placeholder">U(1) lattice · 8 × 8</div>
+            </div>
+            <div class="cell-readout">Tap a square to follow it through the layers.</div>
+            <div class="demo-controls">
+              <button class="pill">Loading lattice model…</button><label>Random seed<input type="number" min="0" max="4294967295" step="1" value="42" disabled></label>
+            </div>
+            <p role="status" aria-live="polite">Drag the slider to step through the layers.</p>
+            <p class="demo-note">Both grids start with the same random sample. The left stays fixed while the right shows what changes after each layer. The chart tracks the mean across all 64 squares, or the value of one square if you select it. The histogram counts the final layer once per seed.</p>
+          </div>
+          <div class="reveal">
+            <span class="eyebrow">Normalizing flows</span>
+            <h2>Sampling lattice field theories</h2>
+            <p>One of the nice things about simulating a universe on a computer is that you get to decide how many dimensions it has. Given the hardware I had, I went with one dimension of space and one of time.</p>
+            <p class="muted">I trained neural networks called normalizing flows to generate samples for quantum electrodynamics and SU(2) Yang–Mills theory. To see how well they worked, I compared the distribution of a quantity called the plaquette with what I got using Metropolis–Hastings.</p>
+            <div class="inline-stat">
+              <strong>&lt;0.025</strong><span>Plaquette-histogram total variation distance<br>across all models</span>
+            </div>
+            <a class="text-link" href="https://github.com/sr5434/normalizing_flows_qft" target="_blank" rel="noopener">Experiments on GitHub</a>
+          </div>
+        </div>
+      </section>
+      <section class="practice wrap" id="practice">
+        <div class="section-head">
+          <h2>Other things I’ve worked on</h2>
+        </div>
+        <article class="work-row reveal">
+          <div class="row-label">Open source</div>
+          <div>
+            <h3>QuickJS-NG</h3>
+            <p>QuickJS-NG is a JavaScript engine. I’ve fixed crashes, use-after-free bugs and a few cases where it didn’t follow the JavaScript specification. When I last checked, I was one of the top 10 contributors out of about 150.</p>
+            <a id="npm-download-counter" class="download-counter" href="https://www.npmjs.com/package/quickjs-wasi" target="_blank" rel="noopener">
+              <strong class="estimated-counter" aria-hidden="true">—</strong>
+              <span>downloads today</span>
+            </a>
+            <a class="text-link" href="https://github.com/quickjs-ng/quickjs/pulls?q=is%3Apr+author%3Asr5434+state%3Amerged" target="_blank" rel="noopener">My pull requests</a>
+          </div>
+          <div class="row-metric">10<span>core bugs fixed</span></div>
+        </article>
+        <article class="work-row reveal">
+          <div class="row-label">Teaching</div>
+          <div>
+            <h3>Teaching Python and AI</h3>
+            <p>I helped start programming classes at Sri Venkateswara Temple in Bridgewater. For our next Python class, we’re having students solve a problem on their own and then use AI to solve a harder version of it. The catch is that they have to be able to explain the code it gives them.</p>
+          </div>
+          <div class="row-metric">80+<span>students taught</span></div>
+        </article>
+        <article class="work-row reveal">
+          <div class="row-label">Applied ML</div>
+          <div>
+            <h3>Bag Finder</h3>
+            <p>If you lost your suitcase at the airport, you could probably describe it, but you might not have a picture of it. I built a site that uses CLIP to match a description like “a black suitcase with a red ribbon” to photos of bags turned in to lost and found.</p>
+            <span class="award">3rd place · RidgeHacks 2025</span>
+          </div>
+          <div class="bag-art" aria-hidden="true">
+            <div></div>
+          </div>
+        </article>
+      </section>
+      <section class="about wrap" id="about">
+        <span class="eyebrow">About me</span>
+        <div>
+          <h2>How I got into <em>programming</em></h2>
+          <p>When I was in second grade, my dad showed me Code.org. I picked the Minecraft activity because I was going through a Minecraft phase at the time. A little while later, my grandparents got me an Alexa for my eighth birthday, and I made a skill that told you who was in space.</p>
+          <p>A few years later, I saw a video of someone using GPT-3 to answer questions on Alexa. I wanted to make my own AI, so I looked up how to do it and ended up following a TensorFlow tutorial on recognizing handwritten digits. That was my first machine learning project.</p>
+          <a class="pill dark" href="https://github.com/sr5434" target="_blank" rel="noopener">Find me on GitHub</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Samir Rangwalla</span>
+      <a href="#">Back to top</a>
+    </footer>
+  </body>
+</html>

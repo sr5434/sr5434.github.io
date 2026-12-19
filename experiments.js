@@ -1,1 +1,55 @@
-(()=>{'use strict';const dialog=document.createElement('dialog');dialog.className='experiment-dialog';dialog.setAttribute('aria-label','Expanded experiment');dialog.innerHTML='<div class="experiment-dialog-bar"><span>EXPERIMENT VIEW</span><button type="button" class="pill">Close experiment</button></div><div class="experiment-dialog-body"></div>';document.body.append(dialog);let active,placeholder,trigger;function restore(){if(!active)return;placeholder.replaceWith(active);active=null;document.documentElement.classList.remove('experiment-open');trigger?.focus();window.dispatchEvent(new Event('resize'))}dialog.addEventListener('close',restore);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});for(const selector of ['#h2-explorer','[data-demo="flow"]','.llm-sample-demo']){const root=document.querySelector(selector);if(!root)continue;const button=document.createElement('button');button.type='button';button.className='experiment-expand';button.textContent='Expand experiment';button.onclick=()=>{trigger=button;active=root;placeholder=document.createElement('div');root.before(placeholder);dialog.querySelector('.experiment-dialog-body').append(root);dialog.showModal();document.documentElement.classList.add('experiment-open');window.dispatchEvent(new Event('resize'));dialog.querySelector('button').focus();dialog.scrollTop=0};root.prepend(button)}})();
+(() => {
+  'use strict';
+
+  for (const box of document.querySelectorAll('details')) {
+    const summary = box.querySelector('summary');
+    const content = box.querySelector('p');
+    if (!summary || !content?.animate) continue;
+
+    let animation;
+    let opening;
+    function finish() {
+      box.open = opening;
+      box.removeAttribute('data-closing');
+      animation.cancel();
+      animation = null;
+    }
+
+    summary.addEventListener('click', event => {
+      if (document.documentElement.classList.contains('motion-off')) {
+        if (animation) finish();
+        return;
+      }
+      event.preventDefault();
+      if (animation) {
+        // Reverse from the current frame if the visitor clicks again.
+        opening = !opening;
+        box.toggleAttribute('data-closing', !opening);
+        animation.reverse();
+        return;
+      }
+
+      opening = !box.open;
+      // Keep the native disclosure open until the last frame of a collapse.
+      box.open = true;
+      box.toggleAttribute('data-closing', !opening);
+      animation = content.animate([
+        { height: '0px', opacity: 0, transform: 'translateY(-5px)' },
+        { height: content.scrollHeight + 'px', opacity: 1, transform: 'translateY(0)' },
+      ], {
+        duration: 360,
+        easing: 'cubic-bezier(.32, 0, .18, 1)',
+        fill: 'both',
+      });
+      animation.onfinish = finish;
+      if (!opening) {
+        animation.currentTime = animation.effect.getTiming().duration;
+        animation.reverse();
+      }
+    });
+
+    new MutationObserver(() => {
+      if (animation && document.documentElement.classList.contains('motion-off')) finish();
+    }).observe(document.documentElement, { attributeFilter: ['class'] });
+  }
+})();

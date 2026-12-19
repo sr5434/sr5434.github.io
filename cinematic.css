@@ -1,4 +1,460 @@
-:root{--orange:#ee602e}.pill,.tag,.motion,.archive-controls button,.model-tech span,.lattice-caption button{border-radius:3px}.eyebrow,.model-label,.tag,.model-tech,.edition,.demo-note,.download-counter>span{font-family:'SFMono-Regular',Consolas,monospace}.pill{border-color:#9b9f94}.pill:hover{transform:translateY(-2px)}.hero-art{transform-origin:center bottom;will-change:transform;transition:opacity .15s}.physics{background:#101510;color:#f1f2eb;position:relative}.physics-sticky{background:radial-gradient(ellipse at 50% 50%,#29322288,transparent 64%);overflow:hidden}.physics .tag,.physics-links{border-color:#3c4439}.physics-heading p,.physics-links p,.physics .demo-note{color:#adb5a4}.physics .text-link{color:#f1f2eb}.physics .demo-controls .pill{border-color:#697561}.physics .demo-controls .pill:hover{background:#30392b}.physics .live-canvas{height:390px;position:relative}.physics .live-canvas canvas{height:390px;filter:drop-shadow(0 0 28px #ee602e12)}.live-canvas:before{content:'';position:absolute;inset:12px;pointer-events:none;border:1px solid #99ad8730;background:linear-gradient(90deg,#7483680a 1px,transparent 1px),linear-gradient(#7483680a 1px,transparent 1px);background-size:32px 32px}.live-canvas:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.45' filter='url(%23n)'/%3E%3C/svg%3E")}.flows .lattice-art{background:radial-gradient(ellipse at 50% 25%,#303c29,#121711 80%);border:1px solid #46503f;box-shadow:0 30px 65px #11170d26,inset 0 1px 0 #a8ba8c26}.flows .live-canvas{transform-origin:center;will-change:transform}.llm{background:#141914}.model-visual{background:radial-gradient(ellipse at 90% 0%,#34422b55,transparent 70%);border-color:#4e5946;border-radius:2px}.download-counter{position:relative;background:#151714;color:#e9eddf;padding:28px 22px 22px;border:1px solid #3d4236;border-radius:5px;box-shadow:inset 0 2px 5px #000b,0 12px 25px #1b211b24;gap:16px}.download-counter:before,.download-counter:after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:#686e60;box-shadow:inset 0 1px 2px #000;top:9px}.download-counter:before{left:9px}.download-counter:after{right:9px}.download-counter strong{font-family:'SFMono-Regular',Consolas,monospace;font-size:clamp(26px,3.2vw,47px);gap:.045em;color:#e9eddf}.download-counter:hover strong{color:#fff}.estimated-counter:before{content:'≈';font-size:.45em;color:#a8b39c;align-self:center;margin-right:.18em}.counter-digit{width:.66em;height:1.18em;padding-top:.09em;background:linear-gradient(#060805,#22271d 48%,#0c100a 51%,#1a1f16);border:1px solid #3d4434;border-radius:2px;box-shadow:inset 0 2px 6px #000;mask-image:none;-webkit-mask-image:none}.counter-digit:after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#05080588;box-shadow:0 1px #b9c5a00b;pointer-events:none}.download-counter>span{font-size:12px;letter-spacing:1px;color:#adb99e}.counter-comma{color:#8a997b;width:.2em}.demo-controls input[type=number]{border-radius:2px}.live-demo button{transition:background .2s,border-color .2s}.live-demo button:hover{border-color:#ee602e}.work-row{align-items:start}
-@media(min-width:1000px) and (min-height:740px){.flows{min-height:130vh;padding-top:100px;padding-bottom:120px}.flows>.split{position:sticky;top:90px}.physics{padding-bottom:22vh}.physics-sticky{position:sticky;top:0}.physics-heading h2{font-size:clamp(44px,4.5vw,68px)}.physics .section-head{margin-bottom:20px}.physics-sticky{padding-top:30px;padding-bottom:26px}.physics .live-canvas,.physics .live-canvas canvas{height:310px}}
-@media(max-width:600px){.download-counter{padding:23px 12px 18px}.download-counter strong{font-size:clamp(21px,5.1vw,30px)}.physics .live-canvas,.physics .live-canvas canvas{height:300px}.counter-digit{width:.62em}.download-counter>span{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.hero-art,.flows .live-canvas{transform:none!important;will-change:auto}.physics-sticky,.flows>.split{position:relative;top:auto}.physics{padding-bottom:0}.flows{min-height:0}}.motion-off .hero-art,.motion-off .flows .live-canvas{transform:none!important}
+:root {
+  --orange:#ee602e
+}
+.pill,.tag,.motion,.archive-controls button,.model-tech span,.lattice-caption button {
+  border-radius:3px
+}
+.eyebrow,.model-label,.tag,.model-tech,.edition,.demo-note,.download-counter>span {
+  font-family:'SFMono-Regular',Consolas,monospace
+}
+.pill {
+  border-color:#9b9f94
+}
+.pill:hover {
+  transform:translateY(-2px)
+}
+.hero-art {
+  transform-origin:center bottom;
+  will-change:transform;
+  transition:opacity .15s
+}
+.physics {
+  background:#101510;
+  color:#f1f2eb;
+  position:relative
+}
+.physics-sticky {
+  background:radial-gradient(ellipse at 50% 50%,#29322288,transparent 64%);
+  overflow:hidden
+}
+.physics .tag,.physics-links {
+  border-color:#3c4439
+}
+.physics-heading p,.physics-links p,.physics .demo-note {
+  color:#adb5a4
+}
+.physics .text-link {
+  color:#f1f2eb
+}
+.physics .demo-controls .pill {
+  border-color:#697561
+}
+.physics .demo-controls .pill:hover {
+  background:#30392b
+}
+.physics .live-canvas {
+  height:390px;
+  position:relative
+}
+.physics .live-canvas canvas {
+  height:390px;
+  filter:drop-shadow(0 0 28px #ee602e12)
+}
+.live-canvas:before {
+  content:'';
+  position:absolute;
+  inset:12px;
+  pointer-events:none;
+  border:1px solid #99ad8730;
+  background:linear-gradient(90deg,#7483680a 1px,transparent 1px),linear-gradient(#7483680a 1px,transparent 1px);
+  background-size:32px 32px
+}
+.live-canvas:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.45' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+.flows .lattice-art {
+  background:radial-gradient(ellipse at 50% 25%,#303c29,#121711 80%);
+  border:1px solid #46503f;
+  box-shadow:0 30px 65px #11170d26,inset 0 1px 0 #a8ba8c26
+}
+.flows .live-canvas {
+  transform-origin:center;
+  will-change:transform
+}
+.llm {
+  background:#141914
+}
+.model-visual {
+  background:radial-gradient(ellipse at 90% 0%,#34422b55,transparent 70%);
+  border-color:#4e5946;
+  border-radius:2px
+}
+.download-counter {
+  position:relative;
+  background:#151714;
+  color:#e9eddf;
+  padding:28px 22px 22px;
+  border:1px solid #3d4236;
+  border-radius:5px;
+  box-shadow:inset 0 2px 5px #000b,0 12px 25px #1b211b24;
+  gap:16px
+}
+.download-counter:before,.download-counter:after {
+  content:'';
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#686e60;
+  box-shadow:inset 0 1px 2px #000;
+  top:9px
+}
+.download-counter:before {
+  left:9px
+}
+.download-counter:after {
+  right:9px
+}
+.download-counter strong {
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:clamp(26px,3.2vw,47px);
+  gap:.045em;
+  color:#e9eddf
+}
+.download-counter:hover strong {
+  color:#fff
+}
+.estimated-counter:before {
+  content:'≈';
+  font-size:.45em;
+  color:#a8b39c;
+  align-self:center;
+  margin-right:.18em
+}
+.counter-digit {
+  width:.66em;
+  height:1.18em;
+  padding-top:.09em;
+  background:linear-gradient(#060805,#22271d 48%,#0c100a 51%,#1a1f16);
+  border:1px solid #3d4434;
+  border-radius:2px;
+  box-shadow:inset 0 2px 6px #000;
+  mask-image:none;
+  -webkit-mask-image:none
+}
+.counter-digit:after {
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  top:50%;
+  height:1px;
+  background:#05080588;
+  box-shadow:0 1px #b9c5a00b;
+  pointer-events:none
+}
+.download-counter>span {
+  font-size:12px;
+  letter-spacing:1px;
+  color:#adb99e
+}
+.counter-comma {
+  color:#8a997b;
+  width:.2em
+}
+.demo-controls input[type=number] {
+  border-radius:2px
+}
+.live-demo button {
+  transition:background .2s,border-color .2s
+}
+.live-demo button:hover {
+  border-color:#ee602e
+}
+.work-row {
+  align-items:start
+}
+@media(min-width:1000px) and (min-height:740px) {
+  .flows {
+    min-height:130vh;
+    padding-top:100px;
+    padding-bottom:120px
+  }
+  .flows>.split {
+    position:sticky;
+    top:90px
+  }
+  .physics {
+    padding-bottom:22vh
+  }
+  .physics-sticky {
+    position:sticky;
+    top:0
+  }
+  .physics-heading h2 {
+    font-size:clamp(44px,4.5vw,68px)
+  }
+  .physics .section-head {
+    margin-bottom:20px
+  }
+  .physics-sticky {
+    padding-top:30px;
+    padding-bottom:26px
+  }
+  .physics .live-canvas,.physics .live-canvas canvas {
+    height:310px
+  }
+}
+@media(max-width:600px) {
+  .download-counter {
+    padding:23px 12px 18px
+  }
+  .download-counter strong {
+    font-size:clamp(21px,5.1vw,30px)
+  }
+  .physics .live-canvas,.physics .live-canvas canvas {
+    height:300px
+  }
+  .counter-digit {
+    width:.62em
+  }
+  .download-counter>span {
+    font-size:11px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-art,.flows .live-canvas {
+    transform:none!important;
+    will-change:auto
+  }
+  .physics-sticky,.flows>.split {
+    position:relative;
+    top:auto
+  }
+  .physics {
+    padding-bottom:0
+  }
+  .flows {
+    min-height:0
+  }
+}
+.motion-off .hero-art,.motion-off .flows .live-canvas {
+  transform:none!important
+}
+
+/* The illustration stays put while the introduction and index scroll past it. */
+.opening {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  --fold: 0;
+}
+.opening .hero { order: -1; width: 100%; position: relative }
+.opening .hero-art { margin: 0; will-change: auto }
+.opening .wave-hint { right: 4.5%; bottom: 22px }
+.opening.is-scene .hero-art {
+  order: -2;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  flex: none;
+}
+.is-scene .wave-hint { bottom: 112px; opacity: calc(1 - 4 * var(--fold)) }
+.is-scene .hero {
+  margin-top: -100svh;
+  min-height: calc(100svh - 92px);
+  padding-block: clamp(24px, 5svh, 64px) max(210px, 32svh);
+  pointer-events: none;
+}
+.is-scene .hero h1 {
+  margin-block: clamp(20px, 5svh, 62px) clamp(16px, 3svh, 36px);
+  font-size: min(12vw, 19svh, 188px);
+  letter-spacing: -.065em;
+  transform-origin: left bottom;
+  transform: translateY(calc(-54px * var(--fold))) scale(calc(1 + .08 * var(--fold)));
+}
+.is-scene .hero h1 span, .is-scene .hero h1 em { display: inline-block }
+.is-scene .hero-bottom { gap: 20px }
+.is-scene .hero-bottom p { max-width: min(54ch, 66%) }
+.is-scene .hero-bottom .pill { white-space: nowrap; background: var(--bg) }
+.is-scene .hero-bottom .pill:hover { background: var(--ink); color: white }
+.is-scene .hero :is(a, p, h1, .eyebrow), .is-scene .project-index :is(a,h2) { pointer-events: auto }
+.is-scene .project-index {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(16px, 4svh, 48px);
+  min-height: 100svh;
+  margin-block: 0;
+  padding-block: 8svh;
+  border: 0;
+  scroll-margin-top: -100px;
+  pointer-events: none;
+}
+.is-scene .project-index h2 {
+  font-size: clamp(58px, 7vw, 115px);
+  letter-spacing: -.065em;
+  line-height: 1;
+}
+.is-scene .project-index > div {
+  width: min(36vw, 480px);
+  display: grid;
+  gap: 0;
+  counter-reset: project;
+}
+.is-scene .project-index a {
+  border-color: #1d281f35;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: clamp(52px, 7.8svh, 80px);
+  font-size: clamp(17px, 1.65vw, 25px);
+  letter-spacing: -.035em;
+  counter-increment: project;
+  transition: padding .36s, color .3s;
+}
+.is-scene .project-index a::before {
+  content: counter(project, decimal-leading-zero);
+  font: 11px monospace;
+  color: #666963;
+}
+.is-scene .project-index a::after {
+  content: '↘';
+  margin-left: auto;
+  font-size: 20px;
+}
+.is-scene .project-index a:is(:hover,:focus-visible) { padding-inline: 9px; color: #b53b12 }
+@media(max-width: 719px) {
+  .is-scene .hero { min-height: calc(100svh - 80px); padding-top: 4svh; padding-bottom: 28svh }
+  .is-scene .hero h1 { font-size: min(14vw, 13svh); margin-block: 4svh 3svh }
+  .is-scene .hero-bottom { flex-direction: column; align-items: start }
+  .is-scene .hero-bottom p { max-width: 41ch; font-size: 16px }
+  .is-scene .hero-bottom .pill { padding: 10px 18px; font-size: 14px }
+  .is-scene .project-index { justify-content: flex-start; padding-top: 5svh; gap: 2svh }
+  .is-scene .project-index h2 { font-size: min(13vw, 7svh) }
+  .is-scene .project-index > div { width: 100% }
+  .is-scene .project-index::before {
+    content: "";
+    position: absolute;
+    inset: 0 -5% 48%;
+    background: linear-gradient(transparent, var(--bg) 9% 89%, transparent);
+    z-index: -1;
+  }
+  .is-scene .project-index a { min-height: max(41px, 6.2svh); font-size: 17px }
+  .is-scene .wave-hint { bottom: 96px; font-size: 11px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .js-motion:not(.motion-off) .is-scene .hero h1 > * {
+    animation: title-arrive 1.05s cubic-bezier(.16,1,.25,1) backwards;
+  }
+  .js-motion:not(.motion-off) .is-scene .hero h1 em { animation-delay: .12s }
+  .js-motion:not(.motion-off) .hero-bottom { animation: intro-arrive .87s .19s cubic-bezier(.2,.7,.3,1) backwards }
+  .js-motion:not(.motion-off) .hero-art { animation: intro-arrive 1.2s .14s cubic-bezier(.22,.8,.35,1) backwards }
+  .js-motion:not(.motion-off) .model-visual.visible .token-grid i {
+    animation: token-rise .62s var(--delay) cubic-bezier(.19,.9,.35,1) backwards;
+  }
+}
+@keyframes title-arrive {
+  from { transform: translateY(.55em); opacity: 0; clip-path: inset(0 0 100% 0) }
+  to { transform: none; opacity: 1; clip-path: inset(-25%) }
+}
+@keyframes intro-arrive {
+  from { opacity: 0; translate: 0 24px }
+}
+@keyframes token-rise {
+  from { opacity: 0; transform: translateY(24px) scale(.3) rotateX(80deg) }
+}
+
+/* Each project gets an entrance that fits its subject. */
+html:not(.motion-off) .paper {
+  transform-origin: 55% 85%;
+  transform: perspective(1000px) translateY(calc(42px * var(--turn,0)))
+    rotateX(calc(33deg * var(--turn,0))) rotateZ(calc(-3deg - 12deg * var(--turn,0)));
+  transition: rotate .55s;
+}
+html:not(.motion-off) .archive-visual:is(:hover,:focus-within) .paper { rotate: 3deg }
+html:not(.motion-off) .llm:not(:focus-within) {
+  clip-path: inset(0 calc(4vw * var(--inset,0)) 0 round calc(52px * var(--inset,0)) calc(52px * var(--inset,0)) 0 0);
+}
+html:not(.motion-off) .model-visual {
+  rotate: x calc(24deg * var(--turn,0));
+  scale: calc(1 - .13 * var(--turn,0));
+}
+html:not(.motion-off) .flows .lattice-art:not(:focus-within) {
+  transform: perspective(1400px) rotateY(calc(-17deg * var(--turn,0))) translateY(calc(44px * var(--turn,0))) scale(calc(1 - .075 * var(--turn,0)));
+  transform-origin: center 25%;
+}
+.flows .live-canvas { will-change: auto }
+.physics .physics-sticky { overflow: visible }
+.molecule-shot { position: relative; isolation: isolate }
+#density-film, .density-key { display: none }
+.density-link {
+  display: inline-block;
+  color: #ffc292;
+  margin-top: 18px;
+  font-size: 15px;
+}
+.density-link:hover { text-decoration: underline; text-underline-offset: 5px }
+.molecule-intro.has-cloud .molecule-shot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 76svh;
+  padding: 54px 0;
+}
+.has-cloud #density-film {
+  display: block;
+  position: absolute;
+  right: max(-4.5vw, -65px);
+  top: 0;
+  width: min(62vw, 970px);
+  height: 100%;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse closest-side, black 58%, transparent);
+  z-index: -1;
+}
+.has-cloud .density-key {
+  display: block;
+  position: absolute;
+  bottom: 7%;
+  right: min(26.5vw, 420px);
+  transform: translateX(50%);
+  font: 12px monospace;
+  color: #cebba2;
+}
+.has-cloud .physics-heading { display: block; width: 45% }
+.has-cloud .physics-heading h2 { font-size: clamp(48px, 6vw, 88px); line-height: 1.02 }
+.has-cloud .physics-heading em { color: #ffb075 }
+.has-cloud .physics-heading p { max-width: 100%; width: 41ch; margin-top: 32px; color: #c8d0bf }
+.has-cloud .density-link { align-self: flex-start }
+@media(min-height:620px) {
+  html:not(.motion-off) .molecule-intro.has-cloud { min-height: 154svh }
+  html:not(.motion-off) .has-cloud .molecule-shot {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+  html:not(.motion-off) .has-cloud .physics-heading h2 {
+    transform-origin: left center;
+    transform: scale(calc(1.09 - .09 * var(--camera,1)));
+  }
+}
+@media(max-width:800px) {
+  .has-cloud .physics-heading { width: 100% }
+  .has-cloud .physics-heading h2 { font-size: clamp(38px, 8vw, 60px); max-width: 19ch }
+  .has-cloud .physics-heading p { font-size: 15px; margin-top: 18px; width: 52ch }
+  .has-cloud #density-film { top: auto; bottom: 20px; right: -4.5vw; width: 100vw; height: 43svh }
+  .molecule-intro.has-cloud .molecule-shot { padding: 32px 0 calc(43svh + 20px) }
+  .has-cloud .density-key { right: 50%; bottom: 12px; white-space: nowrap; font-size: 11px }
+  html:not(.motion-off) .has-cloud .physics-heading h2 { transform: none }
+}
+
+/* Keep the tilted paper inside the viewport on small displays. */
+@media (max-width: 800px) {
+  html:not(.motion-off) .paper {
+    transform: perspective(1000px) rotateX(calc(23deg * var(--turn,0))) rotateZ(-3deg);
+  }
+  .physics .section-head { flex-wrap: wrap }
+}
+@media(max-height:619px), (max-width:329px) {
+  .opening:not(.is-scene) .hero-art { height: 240px }
+}

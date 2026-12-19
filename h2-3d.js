@@ -1,38 +1,546 @@
-(()=>{'use strict';
-const $=id=>document.getElementById(id),canvas=$('h2-space'),ctx=canvas.getContext('2d'),play=$('h2-play'),status=$('h2-status'),load=$('h2-load'),coordinateInputs=['x','y','z'].map(a=>$('h2-'+a)),dragMode=$('h2-drag-mode'),view=$('h2-view'),threshold=$('h2-density'),slice=$('h2-slice');
-let electron=[0,1,0],yaw=.5,pitch=.3,zoom=1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,last=0,visible=true,points=[],grid=null,mesh=[],queued=false,worker,ready=false,busy=false,drag=null,frameId;
-const motion=()=>playing&&!document.documentElement.classList.contains('motion-off')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(c){let b=c.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);if(c.width!==Math.round(b.width*d)||c.height!==Math.round(b.height*d)){c.width=Math.round(b.width*d);c.height=Math.round(b.height*d)}let g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return [b.width,b.height]}
-function project(x,y,z,w,h){const a=x*Math.cos(yaw)+z*Math.sin(yaw),b=-x*Math.sin(yaw)+z*Math.cos(yaw),c=y*Math.cos(pitch)-b*Math.sin(pitch),depth=y*Math.sin(pitch)+b*Math.cos(pitch),s=Math.min(w,h)*.25*zoom*7/(7+depth);return {x:w/2+a*s,y:h/2-c*s,z:depth,s}}
-function sphere(p,r,color){const g=ctx.createRadialGradient(p.x-r*.3,p.y-r*.4,r*.05,p.x,p.y,r);g.addColorStop(0,'#fff4d2');g.addColorStop(.35,color);g.addColorStop(1,'#472b18');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}
-function draw(){const [w,h]=size(canvas);ctx.clearRect(0,0,w,h);const R=1.4;
-// Perspective floor grid.
-ctx.strokeStyle='#899b7b18';ctx.lineWidth=1;for(let i=-4;i<=4;i++){for(let k=0;k<2;k++){const a=project(k?i:-4,-1.5,k?-4:i,w,h),b=project(k?i:4,-1.5,k?4:i,w,h);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
-const A=project(-R/2,0,0,w,h),B=project(R/2,0,0,w,h);ctx.strokeStyle='#bba984';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
-if(grid&&view.value==='surface'){
- const faces=mesh.map(tri=>{const a=tri[0],b=tri[1],c=tri[2],ux=b.x-a.x,uy=b.y-a.y,uz=b.z-a.z,vx=c.x-a.x,vy=c.y-a.y,vz=c.z-a.z;let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,length=Math.hypot(nx,ny,nz)||1;nx/=length;ny/=length;nz/=length;const rx=nx*Math.cos(yaw)+nz*Math.sin(yaw),rz=-nx*Math.sin(yaw)+nz*Math.cos(yaw),ry=ny*Math.cos(pitch)-rz*Math.sin(pitch),depth=ny*Math.sin(pitch)+rz*Math.cos(pitch);return {p:tri.map(p=>project(p.x,p.y,p.z,w,h)),light:.25+.75*Math.abs(.35*rx+.45*ry+.82*depth)}}).sort((a,b)=>(b.p[0].z+b.p[1].z+b.p[2].z)-(a.p[0].z+a.p[1].z+a.p[2].z));
- for(const {p:f,light} of faces){ctx.fillStyle=`rgba(${Math.round(100+145*light)},${Math.round(50+100*light)},${Math.round(25+45*light)},.30)`;ctx.beginPath();ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[1].x,f[1].y);ctx.lineTo(f[2].x,f[2].y);ctx.closePath();ctx.fill()}
-}else if(grid&&view.value==='slice'){
- const n=grid.n,z=+slice.value,iz=(z+3)/6*(n-1),k=Math.floor(iz),mix=iz-k,max=Math.max(...grid.values),cells=[];
- for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const index=(k*n+y)*n+x,v=grid.values[index]*(1-mix)+grid.values[index+n*n]*mix,t=Math.sqrt(Math.max(0,v/max));const a=-3+6*x/(n-1),b=-3+6*y/(n-1),d=6/(n-1);cells.push({f:[[a,b],[a+d,b],[a+d,b+d],[a,b+d]].map(([x,y])=>project(x,y,z,w,h)),t})}cells.sort((a,b)=>b.f[0].z-a.f[0].z);for(const {f,t} of cells){ctx.fillStyle=`rgba(${Math.round(30+210*t)},${Math.round(45+100*t)},${Math.round(38+35*t)},.88)`;ctx.beginPath();f.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill()}
-}else{const cloud=points.map(p=>({...project(p.x,p.y,p.z,w,h),a:p.a}));ctx.globalCompositeOperation='screen';for(const p of cloud){ctx.fillStyle=`rgba(240,135,53,${p.a})`;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.6,p.s*.025),0,7);ctx.fill()}ctx.globalCompositeOperation='source-over'}
-const e=project(...electron,w,h);ctx.strokeStyle='#8dd7e6';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,8,0,7);ctx.stroke();
-[A,B].sort((a,b)=>b.z-a.z).forEach(p=>sphere(p,Math.max(8,p.s*.115),'#e6a663'));
-ctx.font='14px monospace';ctx.textAlign='center';ctx.fillStyle='#dce4ce';ctx.fillText(`R = ${R.toFixed(3)} a₀`,w/2,h-24);
-}
-function loop(t){frameId=null;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(visible&&!document.hidden){if(motion()&&!drag){yaw+=dt*.12}draw()}frameId=requestAnimationFrame(loop)}
-function setPlay(){play.textContent=(motion()?'Pause ':'Play ')+'rotation'}
-play.onclick=()=>{playing=!playing;setPlay()};$('h2-reset').onclick=()=>{yaw=.5;pitch=.3;zoom=1;phase=0;draw()};
-function syncCoordinates(){coordinateInputs.forEach((input,i)=>{input.value=electron[i];$('h2-'+['x','y','z'][i]+'-value').textContent=electron[i].toFixed(2)+' a₀'})}
-function cameraToWorld(x,y,z){const b=-y*Math.sin(pitch)+z*Math.cos(pitch);return [x*Math.cos(yaw)-b*Math.sin(yaw),y*Math.cos(pitch)+z*Math.sin(pitch),x*Math.sin(yaw)+b*Math.cos(yaw)]}
-canvas.addEventListener('pointerdown',e=>{const box=canvas.getBoundingClientRect(),p=project(...electron,box.width,box.height);drag={x:e.clientX,y:e.clientY,electron:ready&&Math.hypot(e.clientX-box.left-p.x,e.clientY-box.top-p.y)<25,origin:electron.slice(),scale:p.s,depth:e.shiftKey||dragMode.value==='depth'};canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;if(drag.electron){const dx=(e.clientX-drag.x)/drag.scale,dy=-(e.clientY-drag.y)/drag.scale,delta=drag.depth?cameraToWorld(0,0,-dy):cameraToWorld(dx,dy,0);electron=drag.origin.map((v,i)=>Math.max(-3,Math.min(3,v+delta[i])));syncCoordinates();run();draw();return}yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag.y)*.008));drag.x=e.clientX;drag.y=e.clientY;draw()});
-['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>{const wasElectron=drag?.electron;drag=null;if(wasElectron)run()}));
-canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.6,Math.min(2,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false});canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')yaw-=.1;if(e.key==='ArrowRight')yaw+=.1;if(e.key==='ArrowUp')pitch-=.1;if(e.key==='ArrowDown')pitch+=.1;if(e.key==='+')zoom=Math.min(2,zoom+.1);if(e.key==='-')zoom=Math.max(.6,zoom-.1);draw()});
-function run(){if(!ready)return;if(busy){queued=true;return;}busy=true;load.disabled=true;status.textContent='Evaluating 15,625 points in 3D…';worker.postMessage({type:'run',volume:true,electron:electron.slice()})}
-function fail(){busy=false;ready=false;queued=false;coordinateInputs.forEach(i=>i.disabled=true);worker?.terminate();worker=null;load.disabled=false;load.textContent='Retry 3D model';status.textContent='Could not load the electronic model. Try again.'}
-load.onclick=()=>{if(ready){run();return}load.disabled=true;status.textContent='Loading model into browser memory…';try{worker=new Worker('./inference-worker.js',{type:'module'});worker.onerror=fail;worker.onmessage=({data:d})=>{if(d.type==='error'){fail();return}if(d.type==='ready'){ready=true;run()}if(d.type==='result'){if(queued&&d.electron.some((v,i)=>Math.abs(v-electron[i])>1e-9)){busy=false;queued=false;run();return}grid=d;rebuild();points=[];const n=d.n,cdf=[];let total=0,seed=123456;for(const value of d.values){total+=Math.max(0,value);cdf.push(total)}const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return(seed+.5)/4294967296};for(let j=0;j<5000;j++){const target=rand()*total;let lo=0,hi=cdf.length-1;while(lo<hi){let mid=(lo+hi)>>1;if(cdf[mid]<target)lo=mid+1;else hi=mid}const i=lo,coord=k=>Math.max(-3,Math.min(3,-3+6*(k+rand()-.5)/(n-1)));points.push({x:coord(i%n),y:coord(Math.floor(i/n)%n),z:coord(Math.floor(i/(n*n))),a:.095})}busy=false;load.disabled=false;coordinateInputs.forEach(i=>i.disabled=false);load.textContent='Recompute 3D cloud';status.textContent=`15,625 model evaluations · ${Math.round(d.ms)} ms`;draw();if(queued){queued=false;run()}}};worker.postMessage({type:'load',kind:'h2'})}catch{fail()}};
-function rebuild(){if(grid)mesh=H2Geometry.surface(grid.values,grid.n,Math.max(...grid.values)*(+threshold.value)/100)}
-threshold.oninput=()=>{$('h2-density-value').textContent=threshold.value+'% of peak';rebuild();draw()};slice.oninput=()=>{$('h2-slice-value').textContent=(+slice.value).toFixed(2)+' a₀';draw()};view.onchange=()=>{$('h2-density-label').hidden=view.value!=='surface';$('h2-slice-label').hidden=view.value!=='slice';draw()};
-coordinateInputs.forEach((input,i)=>{input.oninput=()=>{electron[i]=+input.value;syncCoordinates();run();draw()}});$('h2-electron-reset').onclick=()=>{electron=[0,1,0];syncCoordinates();run();draw()};new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(canvas);new ResizeObserver(draw).observe(canvas);$('motion')?.addEventListener('click',()=>setTimeout(setPlay,0));setPlay();frameId=requestAnimationFrame(loop);
+(() => {
+  'use strict';
+
+  const byId = id => document.getElementById(id);
+  const canvas = byId('h2-space');
+  const context = canvas.getContext('2d');
+  const playButton = byId('h2-play');
+  const status = byId('h2-status');
+  const loadButton = byId('h2-load');
+  const coordinateInputs = ['x', 'y', 'z'].map(axis => byId(`h2-${axis}`));
+  const dragMode = byId('h2-drag-mode');
+  const view = byId('h2-view');
+  const threshold = byId('h2-density');
+  const slice = byId('h2-slice');
+  const BOND_LENGTH = 1.4;
+
+  const presets = { left: [-0.95, 0, 0], center: [0, 0, 0], right: [0.95, 0, 0], above: [0, 1, 0] };
+  const presetButtons = document.querySelectorAll('[data-position]');
+  let previewRequest = 0;
+  let electron = presets.above.slice();
+  let yaw = 0.5;
+  let pitch = 0.3;
+  let zoom = 1;
+  let playing = true;
+  let lastFrame = 0;
+  let visible = false;
+  let points = [];
+  let grid = null;
+  let mesh = [];
+  const shades = Array.from({ length: 256 }, (_, i) => {
+    const light = i / 255;
+    return `rgba(${Math.round(100 + 145 * light)},${Math.round(50 + 100 * light)},${Math.round(25 + 45 * light)},.30)`;
+  });
+  let queued = false;
+  let worker;
+  let ready = false;
+  let busy = false;
+  let drag = null;
+  let frameId;
+
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const motionEnabled = () => playing &&
+    !document.documentElement.classList.contains('motion-off');
+
+  function size() {
+    const bounds = canvas.getBoundingClientRect();
+    const scale = Math.min(devicePixelRatio, 1.5);
+    const width = Math.round(bounds.width * scale);
+    const height = Math.round(bounds.height * scale);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    return [bounds.width, bounds.height];
+  }
+
+  function project(x, y, z, width, height, out = {}) {
+    const horizontal = x * Math.cos(yaw) + z * Math.sin(yaw);
+    const rotatedZ = -x * Math.sin(yaw) + z * Math.cos(yaw);
+    const vertical = y * Math.cos(pitch) - rotatedZ * Math.sin(pitch);
+    const depth = y * Math.sin(pitch) + rotatedZ * Math.cos(pitch);
+    const scale = Math.min(width, height) * 0.25 * zoom * 7 / (7 + depth);
+    out.x = width / 2 + horizontal * scale;
+    out.y = height / 2 - vertical * scale;
+    out.z = depth;
+    out.s = scale;
+    return out;
+  }
+
+  function sphere(point, radius, color) {
+    const gradient = context.createRadialGradient(
+      point.x - radius * 0.3, point.y - radius * 0.4, radius * 0.05,
+      point.x, point.y, radius
+    );
+    gradient.addColorStop(0, '#fff4d2');
+    gradient.addColorStop(0.35, color);
+    gradient.addColorStop(1, '#472b18');
+    context.fillStyle = gradient;
+    context.beginPath();
+    context.arc(point.x, point.y, radius, 0, Math.PI * 2);
+    context.fill();
+  }
+
+  function drawFloor(width, height) {
+    context.strokeStyle = '#899b7b18';
+    context.lineWidth = 1;
+    for (let line = -4; line <= 4; line++) {
+      for (let axis = 0; axis < 2; axis++) {
+        const start = project(axis ? line : -4, -1.5, axis ? -4 : line, width, height);
+        const end = project(axis ? line : 4, -1.5, axis ? 4 : line, width, height);
+        context.beginPath();
+        context.moveTo(start.x, start.y);
+        context.lineTo(end.x, end.y);
+        context.stroke();
+      }
+    }
+  }
+
+  function prepareFace(triangle) {
+    const [a, b, c] = triangle;
+    const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
+    const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+    let nx = uy * vz - uz * vy;
+    let ny = uz * vx - ux * vz;
+    let nz = ux * vy - uy * vx;
+    const length = Math.hypot(nx, ny, nz) || 1;
+    nx /= length; ny /= length; nz /= length;
+    return { triangle, normal: [nx, ny, nz], projected: [{}, {}, {}], depth: 0 };
+  }
+
+  function drawSurface(width, height) {
+    // Rotate the light once per frame instead of rotating every face normal.
+    const [lx, ly, lz] = cameraToWorld(.35, .45, .82);
+    for (const face of mesh) {
+      const { triangle, projected } = face;
+      let depth = 0;
+      for (let j = 0; j < 3; j++) {
+        const v = triangle[j];
+        depth += project(v.x, v.y, v.z, width, height, projected[j]).z;
+      }
+      face.depth = depth;
+    }
+    mesh.sort((a, b) => b.depth - a.depth);
+
+    for (const { projected: points, normal } of mesh) {
+      const light = .25 + .75 * Math.abs(lx * normal[0] + ly * normal[1] + lz * normal[2]);
+      context.fillStyle = shades[Math.min(255, Math.round(light * 255))];
+      context.beginPath();
+      context.moveTo(points[0].x, points[0].y);
+      context.lineTo(points[1].x, points[1].y);
+      context.lineTo(points[2].x, points[2].y);
+      context.closePath();
+      context.fill();
+    }
+  }
+
+  function drawSlice(width, height) {
+    const n = grid.n;
+    const z = +slice.value;
+    const sliceIndex = (z + 3) / 6 * (n - 1);
+    const lower = Math.floor(sliceIndex);
+    const blend = sliceIndex - lower;
+    const peak = Math.max(...grid.values);
+    const cells = [];
+
+    for (let y = 0; y < n - 1; y++) {
+      for (let x = 0; x < n - 1; x++) {
+        const index = (lower * n + y) * n + x;
+        const value = grid.values[index] * (1 - blend) + grid.values[index + n * n] * blend;
+        const intensity = Math.sqrt(Math.max(0, value / peak));
+        const left = -3 + 6 * x / (n - 1);
+        const bottom = -3 + 6 * y / (n - 1);
+        const step = 6 / (n - 1);
+        const corners = [[left, bottom], [left + step, bottom],
+          [left + step, bottom + step], [left, bottom + step]];
+        cells.push({ points: corners.map(([px, py]) => project(px, py, z, width, height)), intensity });
+      }
+    }
+    cells.sort((a, b) => b.points[0].z - a.points[0].z);
+    for (const { points, intensity } of cells) {
+      context.fillStyle = `rgba(${Math.round(30 + 210 * intensity)},${Math.round(45 + 100 * intensity)},${Math.round(38 + 35 * intensity)},.88)`;
+      context.beginPath();
+      points.forEach((point, index) => index
+        ? context.lineTo(point.x, point.y)
+        : context.moveTo(point.x, point.y));
+      context.closePath();
+      context.fill();
+    }
+  }
+
+  function drawCloud(width, height) {
+    context.globalCompositeOperation = 'screen';
+    context.fillStyle = 'rgba(240,135,53,.095)';
+    const point = {};
+    for (const v of points) {
+      project(v.x, v.y, v.z, width, height, point);
+      context.beginPath();
+      context.arc(point.x, point.y, Math.max(0.6, point.s * 0.025), 0, 7);
+      context.fill();
+    }
+    context.globalCompositeOperation = 'source-over';
+  }
+
+  let viewport;
+  function resizeViewer() {
+    viewport = size();
+    draw();
+  }
+  function draw() {
+    const [width, height] = viewport || (viewport = size());
+    context.clearRect(0, 0, width, height);
+    drawFloor(width, height);
+
+    const leftNucleus = project(-BOND_LENGTH / 2, 0, 0, width, height);
+    const rightNucleus = project(BOND_LENGTH / 2, 0, 0, width, height);
+    context.strokeStyle = '#bba984';
+    context.lineWidth = 5;
+    context.beginPath();
+    context.moveTo(leftNucleus.x, leftNucleus.y);
+    context.lineTo(rightNucleus.x, rightNucleus.y);
+    context.stroke();
+
+    if (grid && view.value === 'surface') drawSurface(width, height);
+    else if (grid && view.value === 'slice') drawSlice(width, height);
+    else drawCloud(width, height);
+
+    [leftNucleus, rightNucleus].sort((a, b) => b.z - a.z)
+      .forEach(point => sphere(point, Math.max(8, point.s * 0.115), '#e6a663'));
+    const projectedElectron = project(...electron, width, height);
+    const glow = context.createRadialGradient(projectedElectron.x, projectedElectron.y, 0,
+      projectedElectron.x, projectedElectron.y, 19);
+    glow.addColorStop(0, '#dcfbff');
+    glow.addColorStop(0.23, '#6bddff');
+    glow.addColorStop(0.4, '#47bfea55');
+    glow.addColorStop(1, '#47bfea00');
+    context.fillStyle = glow;
+    context.fillRect(projectedElectron.x - 19, projectedElectron.y - 19, 38, 38);
+    context.strokeStyle = '#8dd7e6';
+    context.lineWidth = 2;
+    context.beginPath();
+    context.arc(projectedElectron.x, projectedElectron.y, 8, 0, 7);
+    context.stroke();
+    context.font = '14px monospace';
+    context.textAlign = 'center';
+    context.fillStyle = '#dce4ce';
+    context.fillText(`R = ${BOND_LENGTH.toFixed(3)} a₀`, width / 2, height - 24);
+  }
+
+  function loop(timestamp) {
+    if (timestamp - lastFrame >= 32) {
+      const delta = Math.min(0.05, (timestamp - lastFrame) / 1000);
+      lastFrame = timestamp;
+      yaw += delta * 0.12;
+      draw();
+    }
+    frameId = requestAnimationFrame(loop);
+  }
+
+  function updatePlayButton() {
+    cancelAnimationFrame(frameId);
+    playButton.disabled = document.documentElement.classList.contains('motion-off');
+    playButton.textContent = (motionEnabled() ? 'Pause ' : 'Play ') + 'rotation';
+    if (visible && !document.hidden && motionEnabled() && !drag) {
+      frameId = requestAnimationFrame(loop);
+    }
+  }
+
+  function syncCoordinates() {
+    presetButtons.forEach(button => {
+      const match = presets[button.dataset.position].every((v, i) => v === electron[i]);
+      button.setAttribute('aria-pressed', String(match));
+    });
+    coordinateInputs.forEach((input, index) => {
+      input.value = electron[index];
+      byId(`h2-${['x', 'y', 'z'][index]}-value`).textContent = electron[index].toFixed(2) + ' a₀';
+    });
+  }
+
+  function cameraToWorld(x, y, z) {
+    const rotatedZ = -y * Math.sin(pitch) + z * Math.cos(pitch);
+    return [
+      x * Math.cos(yaw) - rotatedZ * Math.sin(yaw),
+      y * Math.cos(pitch) + z * Math.sin(pitch),
+      x * Math.sin(yaw) + rotatedZ * Math.cos(yaw),
+    ];
+  }
+
+  canvas.addEventListener('pointerdown', event => {
+    const bounds = canvas.getBoundingClientRect();
+    const point = project(...electron, bounds.width, bounds.height);
+    if (drag) return;
+    playing = false;
+    drag = {
+      x: event.clientX,
+      y: event.clientY,
+      electron: ready && Math.hypot(event.clientX - bounds.left - point.x,
+        event.clientY - bounds.top - point.y) < 25,
+      origin: electron.slice(),
+      scale: point.s,
+      depth: event.shiftKey || dragMode.value === 'depth',
+    };
+    updatePlayButton();
+    canvas.setPointerCapture(event.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', event => {
+    if (!drag) return;
+    if (drag.electron) {
+      const dx = (event.clientX - drag.x) / drag.scale;
+      const dy = -(event.clientY - drag.y) / drag.scale;
+      const change = drag.depth ? cameraToWorld(0, 0, -dy) : cameraToWorld(dx, dy, 0);
+      electron = drag.origin.map((value, index) => clamp(value + change[index], -3, 3));
+      syncCoordinates();
+      run();
+      draw();
+      return;
+    }
+    yaw += (event.clientX - drag.x) * 0.008;
+    pitch = clamp(pitch + (event.clientY - drag.y) * 0.008, -1.5, 1.5);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    draw();
+  });
+
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name =>
+    canvas.addEventListener(name, () => {
+      drag = null;
+      updatePlayButton();
+    }));
+  canvas.addEventListener('wheel', event => {
+    if (document.activeElement !== canvas || event.ctrlKey) return;
+    event.preventDefault();
+    zoom = clamp(zoom * Math.exp(-event.deltaY * 0.001), 0.6, 2);
+    draw();
+  }, { passive: false });
+  canvas.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-'].includes(event.key)) return;
+    event.preventDefault();
+    playing = false;
+    updatePlayButton();
+    if (event.key === 'ArrowLeft') yaw -= 0.1;
+    if (event.key === 'ArrowRight') yaw += 0.1;
+    if (event.key === 'ArrowUp') pitch -= 0.1;
+    if (event.key === 'ArrowDown') pitch += 0.1;
+    if (event.key === '+') zoom = Math.min(2, zoom + 0.1);
+    if (event.key === '-') zoom = Math.max(0.6, zoom - 0.1);
+    draw();
+  });
+
+  function run() {
+    if (!ready) return;
+    if (busy) { queued = true; return; }
+    busy = true;
+    loadButton.disabled = true;
+    status.textContent = 'Evaluating 15,625 points in 3D…';
+    worker.postMessage({ type: 'run', volume: true, electron: electron.slice() });
+  }
+
+  function fail() {
+    busy = false;
+    ready = false;
+    queued = false;
+    dragMode.disabled = byId('h2-electron-reset').disabled = true;
+    coordinateInputs.forEach(input => { input.disabled = true; });
+    worker?.terminate();
+    worker = null;
+    loadButton.disabled = false;
+    loadButton.hidden = false;
+    loadButton.textContent = 'Retry 3D model';
+    if (grid) {
+      electron = grid.electron.slice();
+      syncCoordinates();
+      draw();
+    }
+    status.textContent = 'Free movement unavailable. Choose a preset or retry the model.';
+  }
+
+  function rebuildSurface() {
+    if (grid) mesh = H2Geometry.surface(grid.values, grid.n,
+      Math.max(...grid.values) * (+threshold.value) / 100).map(prepareFace);
+  }
+
+  function sampleCloud(result) {
+    points = [];
+    const n = result.n;
+    const cumulative = [];
+    let total = 0;
+    let seed = 123456;
+    for (const value of result.values) {
+      total += Math.max(0, value);
+      cumulative.push(total);
+    }
+    const random = () => {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return (seed + 0.5) / 4294967296;
+    };
+    const coordinate = index => clamp(-3 + 6 * (index + random() - 0.5) / (n - 1), -3, 3);
+    for (let sample = 0; sample < 5000; sample++) {
+      const target = random() * total;
+      let low = 0, high = cumulative.length - 1;
+      while (low < high) {
+        const middle = (low + high) >> 1;
+        if (cumulative[middle] < target) low = middle + 1;
+        else high = middle;
+      }
+      points.push({
+        x: coordinate(low % n),
+        y: coordinate(Math.floor(low / n) % n),
+        z: coordinate(Math.floor(low / (n * n))),
+      });
+    }
+  }
+
+  function onWorkerMessage({ data }) {
+    if (data.type === 'error') { fail(); return; }
+    if (data.type === 'ready') {
+      ready = true;
+      previewRequest++;
+      run();
+      return;
+    }
+    if (data.type !== 'result') return;
+
+    if (queued && data.electron.some((value, index) => Math.abs(value - electron[index]) > 1e-9)) {
+      busy = false;
+      queued = false;
+      run();
+      return;
+    }
+    if (data.electron.every((v, i) => v === presets.above[i])) {
+      window.dispatchEvent(new CustomEvent('density-preview', { detail: data.values }));
+    }
+    setGrid(data);
+    busy = false;
+    loadButton.disabled = false;
+    dragMode.disabled = byId('h2-electron-reset').disabled = false;
+    coordinateInputs.forEach(input => { input.disabled = false; });
+    loadButton.hidden = true;
+    status.textContent = `Drag the blue electron or use the sliders. Density calculated on your device in ${Math.round(data.ms)} ms.`;
+    queued = false;
+  }
+
+  function loadModel() {
+    if (worker) return;
+    loadButton.textContent = 'Loading H₂ model…';
+    loadButton.disabled = true;
+    status.textContent = 'Loading model into browser memory…';
+    try {
+      worker = new Worker('./inference-worker.js', { type: 'module' });
+      worker.onerror = fail;
+      worker.onmessage = onWorkerMessage;
+      worker.postMessage({ type: 'load', kind: 'h2' });
+    } catch { fail(); }
+  }
+  loadButton.addEventListener('click', loadModel);
+
+  playButton.addEventListener('click', () => { playing = !playing; updatePlayButton(); });
+  for (const [id, factor] of [['zoom-in', 1.2], ['zoom-out', 1 / 1.2]]) {
+    byId(id).addEventListener('click', () => {
+      zoom = clamp(zoom * factor, 0.6, 2);
+      draw();
+    });
+  }
+  byId('h2-reset').addEventListener('click', () => {
+    yaw = 0.5; pitch = 0.3; zoom = 1;
+    draw();
+  });
+  threshold.addEventListener('input', () => {
+    byId('h2-density-value').textContent = threshold.value + '% of peak';
+    rebuildSurface();
+    draw();
+  });
+  slice.addEventListener('input', () => {
+    byId('h2-slice-value').textContent = (+slice.value).toFixed(2) + ' a₀';
+    draw();
+  });
+  const captions = {
+    surface: byId('h2-caption').textContent,
+    cloud: 'The dots are samples of where the other electron might be found. Denser regions are more likely.',
+    slice: 'This is a slice through the probability density. Move the slider to see parallel slices at different depths.',
+  };
+  view.addEventListener('change', () => {
+    if (view.value === 'slice') {
+      yaw = pitch = 0;
+      playing = false;
+      updatePlayButton();
+    }
+    if (view.value === 'cloud' && grid && !points.length) sampleCloud(grid);
+    byId('h2-caption').textContent = captions[view.value];
+    byId('h2-density-label').hidden = view.value !== 'surface';
+    byId('h2-slice-label').hidden = view.value !== 'slice';
+    draw();
+  });
+  coordinateInputs.forEach((input, index) => input.addEventListener('input', () => {
+    playing = false;
+    updatePlayButton();
+    electron[index] = +input.value;
+    syncCoordinates();
+    run();
+    draw();
+  }));
+  byId('h2-electron-reset').addEventListener('click', () => {
+    electron = [0, 1, 0];
+    syncCoordinates();
+    run();
+    draw();
+  });
+  function setGrid(data) {
+    grid = data;
+    rebuildSurface();
+    points = [];
+    if (view.value === 'cloud') sampleCloud(data);
+    draw();
+  }
+
+  // The four saved grids use the same model and coordinate system as live inference.
+  async function placeElectron(name, initial = false) {
+    const request = ++previewRequest;
+    if (!initial) {
+      playing = false;
+      yaw = pitch = 0;
+      zoom = 1;
+      updatePlayButton();
+    }
+    electron = presets[name].slice();
+    syncCoordinates();
+    if (ready) {
+      run();
+      return;
+    }
+    try {
+      const file = name === 'above' ? 'preview' : name;
+      const response = await fetch('models/h2-' + file + '.f32');
+      const buffer = await response.arrayBuffer();
+      if (buffer.byteLength !== 25 ** 3 * 4) throw Error();
+      if (initial) window.dispatchEvent(new CustomEvent('density-preview', { detail: new Float32Array(buffer) }));
+      if (request !== previewRequest) return;
+      setGrid({ n: 25, values: new Float32Array(buffer), electron: electron.slice() });
+      status.textContent = worker ? 'Saved calculation · loading free movement…' :
+        'Saved calculation. Retry the model to enable free movement.';
+    } catch {
+      if (request !== previewRequest) return;
+      if (grid) {
+        electron = grid.electron.slice();
+        syncCoordinates();
+      }
+      status.textContent = worker ? 'Loading the hydrogen model…' : 'Preview unavailable. Retry the model.';
+    }
+  }
+  presetButtons.forEach(button => button.addEventListener('click', () => placeElectron(button.dataset.position)));
+  placeElectron('above', true);
+  loadModel();
+
+  const hint = document.querySelector('.h2-overlay span:last-child');
+  if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Swipe sideways to rotate · Use + and − to zoom';
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    updatePlayButton();
+  }).observe(canvas);
+  new ResizeObserver(resizeViewer).observe(canvas);
+  window.addEventListener('resize', resizeViewer);
+  new MutationObserver(updatePlayButton).observe(document.documentElement, { attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', updatePlayButton);
+  updatePlayButton();
 })();

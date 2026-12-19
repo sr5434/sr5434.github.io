@@ -1,10 +1,74 @@
 'use strict';
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;
-const motionButton=document.querySelector('#motion');function updateMotion(){motionButton.textContent=paused?'Enable motion':'Pause motion';motionButton.setAttribute('aria-pressed',String(paused));document.documentElement.classList.toggle('motion-off',paused)}updateMotion();if(!paused)document.documentElement.classList.add('js-motion');motionButton.addEventListener('click',()=>{paused=!paused;updateMotion();drawAll()});reduced.addEventListener('change',e=>{paused=e.matches;updateMotion();drawAll()});
-const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const tokenGrid=document.querySelector('.token-grid');for(let i=0;i<100;i++){let el=document.createElement('i');if(i<60)el.className='filled';tokenGrid.append(el)}
-const lenses=[['Names become measurable signals.','Track surname matches across the historical corpus.','#f3dca7'],['Context changes the reading.','Examine the syntactic terms that surround matched names.','#cdddc7'],['Associations reveal another layer.','Compare group terms with evaluative adjectives.','#e3cebc']];document.querySelectorAll('[data-lens]').forEach(button=>button.addEventListener('click',()=>{let i=Number(button.dataset.lens);document.querySelectorAll('[data-lens]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});document.querySelector('#archive-highlight').textContent=lenses[i][0];document.querySelector('#archive-highlight').style.background=lenses[i][2];document.querySelector('#lens-copy').textContent=lenses[i][1]}));
-const canvases={};for(const id of ['field']){const canvas=document.getElementById(id);canvases[id]={canvas,ctx:canvas.getContext('2d'),w:0,h:0,visible:true};new IntersectionObserver(es=>es.forEach(e=>canvases[id].visible=e.isIntersecting)).observe(canvas)}
-function resize(){for(const s of Object.values(canvases)){let r=s.canvas.getBoundingClientRect();s.w=r.width;s.h=r.height;const d=Math.min(devicePixelRatio||1,2);s.canvas.width=Math.round(r.width*d);s.canvas.height=Math.round(r.height*d);s.ctx.setTransform(d,0,0,d,0,0)}drawAll()}let time=0,mouse={x:.5,y:.5},seed=1;document.querySelector('#field').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width;mouse.y=(e.clientY-r.top)/r.height;if(paused)drawField()});
-function drawField(){const{ctx:c,w,h}=canvases.field;c.clearRect(0,0,w,h);for(let j=0;j<36;j++){const z=j/35;c.beginPath();for(let i=0;i<=110;i++){const x=i/110;const envelope=Math.exp(-Math.pow((x-.53)*3,2));const wave=Math.sin(x*10-z*5+time*.25)*envelope;const pert=Math.exp(-Math.pow((x-mouse.x)*8,2))*Math.sin(z*6+mouse.y*4)*12;const px=(x-.5)*w*(.65+z*.45)+w*.5;const py=h*.48+z*h*.4-wave*h*.26*(.5+z*.5)+pert;if(!i)c.moveTo(px,py);else c.lineTo(px,py)}c.strokeStyle=j%6===0?'rgba(218,76,38,.55)':`rgba(65,76,58,${.15+z*.24})`;c.lineWidth=.75;c.stroke()}}
-function drawAll(){drawField()}window.addEventListener('resize',resize);resize();let last=0;function animate(t){if(t-last>32){last=t;if(!paused&&!document.hidden){time+=.033;for(const [id,fn]of [['field',drawField]])if(canvases[id].visible)fn()}}requestAnimationFrame(animate)}requestAnimationFrame(animate);
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionButton = document.querySelector('#motion');
+let motionPaused = reducedMotion.matches;
+
+function updateMotion() {
+  motionButton.textContent = motionPaused ? 'Enable motion' : 'Pause motion';
+  motionButton.setAttribute('aria-pressed', String(motionPaused));
+  document.documentElement.classList.toggle('motion-off', motionPaused);
+  document.querySelector('#field').setAttribute('aria-disabled', String(motionPaused));
+}
+
+updateMotion();
+if (!motionPaused) document.documentElement.classList.add('js-motion');
+
+motionButton.addEventListener('click', () => {
+  motionPaused = !motionPaused;
+  updateMotion();
+});
+reducedMotion.addEventListener('change', event => {
+  motionPaused = event.matches;
+  updateMotion();
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('visible');
+    revealObserver.unobserve(entry.target);
+  }
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+const tokenGrid = document.querySelector('.token-grid');
+const percentTrained = 840000 * 16 * 2048 / 36e9 * 100;
+for (let index = 0; index < 100; index++) {
+  const token = document.createElement('i');
+  const fill = Math.min(1, Math.max(0, percentTrained - index));
+  token.style.setProperty('--fill', fill * 100 + '%');
+  token.style.setProperty('--delay', (index % 20 * 24 + Math.floor(index / 20) * 82) + 'ms');
+  tokenGrid.append(token);
+}
+
+const archiveHighlight = document.querySelector('#archive-highlight');
+const lensCopy = document.querySelector('#lens-copy');
+const lenses = [
+  { title: archiveHighlight.textContent, description: lensCopy.textContent, color: '#f3dca7' },
+  { title: 'Chinese surnames appeared less often in 1910 than in 1900.', description: 'When we read some of the articles, we saw a shift from coverage of the Boxer Rebellion to local news.', color: '#cdddc7' },
+  {
+    title: 'We found no abrupt shift around the Chinese Exclusion Act.',
+    description: 'The share of names matching Chinese surnames didn’t change much around the passage of the act, possibly because the Act was the culmination of discriminatory policies dating back to the late 1840s.',
+    color: '#e3cebc',
+  },
+];
+const lensButtons = document.querySelectorAll('[data-lens]');
+
+lensButtons.forEach(button => button.addEventListener('click', () => {
+  const lens = lenses[Number(button.dataset.lens)];
+  lensButtons.forEach(other => {
+    const selected = other === button;
+    other.classList.toggle('active', selected);
+    other.setAttribute('aria-pressed', String(selected));
+  });
+  archiveHighlight.textContent = lens.title;
+  archiveHighlight.style.background = lens.color;
+  lensCopy.textContent = lens.description;
+  if (!motionPaused) {
+    archiveHighlight.animate?.([
+      { clipPath: 'inset(0 100% 0 0)' },
+      { clipPath: 'inset(0 0 0 0)' },
+    ], { duration: 320, easing: 'ease-out' });
+  }
+}));

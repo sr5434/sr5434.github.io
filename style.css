@@ -333,12 +333,7 @@ details p::before {
   background:#faf9f2;
   box-shadow:0 20px 40px #33351b1a;
   padding:25px 25px 20px;
-  transform:rotate(-4deg);
-  transition:transform .7s;
   border:1px solid #d2d1c8
-}
-.archive-visual:hover .paper {
-  transform:rotate(0)
 }
 .paper-date {
   font-size:9px;
@@ -1242,9 +1237,13 @@ html.motion-off {
   font-variant-numeric:tabular-nums
 }
 .counter-comma {
-  width:.24em;
-  line-height:1em;
-  text-align:center
+  display:flex;
+  justify-content:center;
+  align-self:flex-end;
+  width:.36em;
+  font-size:.6em;
+  line-height:1.2;
+  color:#bbb
 }
 @media(prefers-reduced-motion:reduce) {
   .counter-reel {

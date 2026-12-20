@@ -153,10 +153,6 @@
   letter-spacing:1px;
   color:#adb99e
 }
-.counter-comma {
-  color:#8a997b;
-  width:.2em
-}
 .demo-controls input[type=number] {
   border-radius:2px
 }
@@ -369,7 +365,8 @@ html:not(.motion-off) .paper {
   transform-origin: 55% 85%;
   transform: perspective(1000px) translateY(calc(42px * var(--turn,0)))
     rotateX(calc(33deg * var(--turn,0))) rotateZ(calc(-3deg - 12deg * var(--turn,0)));
-  transition: rotate .55s;
+  rotate: 0deg;
+  transition: rotate .65s ease-in-out;
 }
 html:not(.motion-off) .archive-visual:is(:hover,:focus-within) .paper { rotate: 3deg }
 html:not(.motion-off) .llm:not(:focus-within) {

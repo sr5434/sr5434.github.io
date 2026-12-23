@@ -140,10 +140,10 @@
   new MutationObserver(syncMotion).observe(document.documentElement, { attributeFilter: ['class'] });
   syncMotion();
 
-  fetch('llm-840k.json')
+  fetch('llm-samples.json')
     .then(response => response.json())
     .then(data => {
-      if (data.length !== 5 || !data.every(item => item.generation.startsWith(item.prompt))) {
+      if (!Array.isArray(data) || !data.length || !data.every(item => item.generation.startsWith(item.prompt))) {
         throw new Error('Invalid saved outputs');
       }
       samples = data;

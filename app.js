@@ -21,7 +21,7 @@ const revealObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
 
 const tokenGrid = document.querySelector('.token-grid');
-const percentTrained = 840000 * 16 * 2048 / 36e9 * 100;
+const percentTrained = 920000 * 16 * 2048 / 36e9 * 100;
 for (let index = 0; index < 100; index++) {
   const token = document.createElement('i');
   const fill = Math.min(1, Math.max(0, percentTrained - index));

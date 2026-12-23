@@ -1,0 +1,42 @@
+[
+  {
+    "prompt": "The derivative of x^2 is",
+    "generation": "The derivative of x^2 is 2x.\nThe derivative of x^3 is 3x^2.\nThe derivative of x^4 is 4x^3.\nThe derivative of x^5 is 5x^4.\nThe derivative of x^6 is 6x^5."
+  },
+  {
+    "prompt": "def factorial(n):\n",
+    "generation": "def factorial(n):\n\t\t\"\"\"\n\t\tCompute factorial of a number\n\t\t\"\"\"\n\t\tif(n==0):\n\t\t\treturn 1\n\t\telse:\n\t\t\treturn n*factorial(n-1)"
+  },
+  {
+    "prompt": "The Pythagorean theorem states that",
+    "generation": "The Pythagorean theorem states that the sum of the squares of the legs of a right triangle is equal to the square of the hypotenuse (the side opposite to the right angle)."
+  },
+  {
+    "prompt": "Newton's second law of motion states that",
+    "generation": "Newton's second law of motion states that the acceleration of an object due to a force is proportional to the force and inversely proportional to the mass of the object."
+  },
+  {
+    "prompt": "In conclusion, the results suggest that",
+    "generation": "In conclusion, the results suggest that the study of self-awareness is a powerful tool for understanding how individuals and communities react to others’ situations. In addition, these findings provide a foundation for further research into the importance of self-awareness in promoting positive social interactions and healthy self-esteem."
+  },
+  {
+    "prompt": "In machine learning, gradient descent is used to",
+    "generation": "In machine learning, gradient descent is used to learn the parameters of a neural network.\nA gradient descent algorithm works by calculating the gradient of a cost function."
+  },
+  {
+    "prompt": "DNA is composed of four nucleotide bases:",
+    "generation": "DNA is composed of four nucleotide bases: adenine (A), cytosine (C), guanine (G), and thymine (T)."
+  },
+  {
+    "prompt": "The three branches of the United States government are",
+    "generation": "The three branches of the United States government are the executive branch, the legislative branch, and the judicial branch. Each branch has its own distinct role and functions.\nThe executive branch is responsible for enforcing laws."
+  },
+  {
+    "prompt": "The Industrial Revolution transformed society by",
+    "generation": "The Industrial Revolution transformed society by providing jobs, building factories, and expanding the economy."
+  },
+  {
+    "prompt": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return",
+    "generation": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)"
+  }
+]

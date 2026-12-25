@@ -517,7 +517,7 @@
       if (initial) window.dispatchEvent(new CustomEvent('density-preview', { detail: new Float32Array(buffer) }));
       if (request !== previewRequest) return;
       setGrid({ n: 25, values: new Float32Array(buffer), electron: electron.slice() });
-      status.textContent = worker ? 'Saved calculation · loading free movement…' :
+      status.textContent = worker ? 'Showing a saved calculation while the model loads…' :
         'Saved calculation. Retry the model to enable free movement.';
     } catch {
       if (request !== previewRequest) return;
@@ -533,7 +533,7 @@
   loadModel();
 
   const hint = document.querySelector('.h2-overlay span:last-child');
-  if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Swipe sideways to rotate · Use + and − to zoom';
+  if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Swipe to rotate. Tap + or − to zoom.';
   new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
     updatePlayButton();

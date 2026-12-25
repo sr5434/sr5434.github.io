@@ -94,7 +94,7 @@
     histogramContext.textAlign = 'right';
     histogramContext.fillText('+1', width - 14, height - 7);
     histogramContext.textAlign = 'left';
-    sampleCount.textContent = `${seenSeeds.size} lattice sample${seenSeeds.size === 1 ? '' : 's'} · ${seenSeeds.size * 64} plaquettes`;
+    sampleCount.textContent = `${seenSeeds.size} lattice sample${seenSeeds.size === 1 ? '' : 's'} (${seenSeeds.size * 64} plaquettes)`;
   }
 
   function drawTrace() {
@@ -132,7 +132,7 @@
     chart.fill();
     const label = selected === null ? 'Mean plaquette' :
       'Row ' + (1 + Math.floor(selected / 8)) + ', col ' + (1 + selected % 8);
-    observable.textContent = label + ' · ' + series[0].toFixed(3) + ' → ' + series[layer].toFixed(3);
+    observable.textContent = label + ': ' + series[0].toFixed(3) + ' → ' + series[layer].toFixed(3);
   }
 
   function selectCell(index) {
@@ -214,7 +214,7 @@
     context.fillStyle = '#d6dfca';
     context.font = '12px monospace';
     context.textAlign = 'center';
-    context.fillText('Plaquette cos θ · blue −1 · orange +1', width / 2, top + square + 23, width - 8);
+    context.fillText('Plaquette cos θ from −1 (blue) to +1 (orange)', width / 2, top + square + 23, width - 8);
     drawTrace();
   }
 
@@ -308,7 +308,7 @@
       if (lastResult) {
         button.disabled = seedInput.disabled = false;
         button.textContent = 'Generate new sample';
-        status.textContent = 'Seed ' + lastResult.seed + ' · Model ready. Change the seed or generate another sample.';
+        status.textContent = 'Seed ' + lastResult.seed + '. Model ready. Change the seed or generate another sample.';
       } else {
         run();
       }
@@ -318,7 +318,7 @@
       seedInput.disabled = false;
       button.textContent = 'Generate new sample';
       showSample(data);
-      status.textContent = `U(1) · seed ${data.seed} · ${Math.round(data.ms)} ms`;
+      status.textContent = `Generated a U(1) sample in ${Math.round(data.ms)} ms with seed ${data.seed}.`;
       if (data.seed !== 42 || seenSeeds.size > 1) replay();
     }
   }
@@ -398,7 +398,7 @@
       if (buffer.byteLength !== 33 * 64 * 4 || ready || lastResult) return;
       const stages = new Float32Array(buffer);
       showSample({ seed: 42, stages, values: stages.slice(-64) });
-      if (worker) status.textContent = 'Saved sample · seed 42. Loading the model for new samples…';
+      if (worker) status.textContent = 'Showing a saved sample from seed 42. Loading the model for new samples…';
     })
     .catch(() => {}); // Live inference can run without the preview.
   loadModel();

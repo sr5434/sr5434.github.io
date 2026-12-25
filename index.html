@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f5f2">
-    <meta name="description" content="Samir Rangwalla — research in machine learning, computational physics, and digital humanities. Selected projects, open source, and teaching.">
+    <meta name="description" content="Samir Rangwalla’s projects in machine learning, computational physics and digital humanities, along with his open source work and teaching.">
     <title>Samir Rangwalla</title>
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
@@ -61,7 +61,7 @@
       </div>
       <section class="history wrap project" id="history">
         <div class="section-head">
-          <span class="eyebrow">Computational humanities</span><span class="tag">Published · CHR 2027</span>
+          <span class="eyebrow">Computational humanities</span><span class="tag">Published at CHR 2027</span>
         </div>
         <div class="split">
           <div class="project-copy reveal">
@@ -77,7 +77,7 @@
           </div>
           <div class="archive-visual reveal">
             <div class="paper">
-              <div class="paper-date">AMERICAN PRINT MEDIA · 1770–1960</div>
+              <div class="paper-date">AMERICAN PRINT MEDIA, 1770–1960</div>
               <div class="paper-title">The Archive</div>
               <div class="paper-rule"></div>
               <h3>What did we find?</h3>
@@ -104,7 +104,7 @@
       <section class="llm project" id="language">
         <div class="wrap">
           <div class="section-head">
-            <span class="eyebrow">Language modeling</span><span class="tag">In progress</span>
+            <span class="eyebrow">Language modeling</span><span class="tag">Training in progress</span>
           </div>
           <div class="split">
             <div class="reveal">
@@ -117,7 +117,7 @@
               </details>
             </div>
             <div class="model-visual reveal">
-              <div class="model-label">PRETRAINING SNAPSHOT <span>STEP 920,000</span></div>
+              <div class="model-label">Training progress <span>Step 920,000</span></div>
               <div class="big-number">1.5<span>B</span></div>
               <div class="model-sub">parameters</div>
               <div class="token-grid" role="img" aria-label="83.7% of the training target"></div>
@@ -132,7 +132,7 @@
           <section class="llm-sample-demo" aria-labelledby="llm-sample-title" hidden>
             <div class="llm-sample-heading">
               <div>
-                <span class="eyebrow">Selected excerpts · Step 920,000</span>
+                <!-- <span class="eyebrow">Selected excerpts from step 920,000</span> -->
                 <h3 id="llm-sample-title">What did the model come up with?</h3>
               </div>
               <span class="llm-sample-count" aria-live="polite"></span>
@@ -174,16 +174,18 @@
                 <canvas id="density-film" aria-hidden="true"></canvas>
                 <div class="physics-heading">
                   <h2>Simulating a <em>hydrogen molecule</em></h2>
-                  <p>I trained a neural network to approximate the ground state of H₂ by minimizing its energy. It did a little too well. Some of the energies it calculated were lower than the lowest physically possible energy, so I had to adjust the loss function to fix it.</p>
+                  <div class="physics-copy">
+                    <p>I trained a neural network to approximate the ground state of H₂ by minimizing its energy. It did a little too well. Some of the energies it calculated were lower than the lowest physically possible energy, so I had to adjust the loss function to fix it.</p>
+                    <details class="hydrogen-story">
+                      <summary>How did I fix it?</summary>
+                      <p>The model had found a loophole in the way I was calculating its loss. I added penalties for violating physical constraints, including the virial theorem, and stopped rewarding lower energies when the model violated too many of them. I got into AI because I thought it was cool that a model could figure out rules on its own. Somehow I’d ended up writing rules for it.</p>
+                    </details>
+                  </div>
                 </div>
                 <a class="density-link" href="#h2-explorer">Try the model ↓</a>
-                <span class="density-key">H₂ · Electron probability density</span>
+                <span class="density-key">Electron probability density in H₂</span>
               </div>
             </div>
-            <details class="hydrogen-story">
-              <summary>How did the issue get fixed?</summary>
-              <p>The model had found a loophole in the way I was calculating its loss. I added penalties for violating physical constraints, including the virial theorem, and stopped rewarding lower energies when the model violated too many of them. I got into AI because I thought it was cool that a model could figure out rules on its own. Somehow I’d ended up writing rules for it.</p>
-            </details>
             <div class="h2-explorer" id="h2-explorer">
               <div class="h2-toolbar">
                 <label>View <select id="h2-view"><option value="surface">Density surface</option><option value="cloud">Particle cloud</option><option value="slice">Cross-section</option></select></label><button id="h2-play" class="pill">Pause rotation</button><button id="h2-reset" class="pill">Reset view</button>
@@ -195,7 +197,7 @@
                   <button id="zoom-in" aria-label="Zoom in">+</button>
                 </div>
                 <div class="h2-overlay">
-                  <span id="h2-scene-label">H₂ / ELECTRONIC STRUCTURE</span><span>Drag to rotate · Scroll when focused</span>
+                  <span id="h2-scene-label">H₂ electron density</span><span>Drag to rotate. Focus and scroll to zoom.</span>
                 </div>
               </div>
               <div class="h2-presets">
@@ -219,7 +221,7 @@
             </div>
             <div class="physics-links">
               <a class="text-link" href="https://github.com/sr5434/pinns" target="_blank" rel="noopener">Hydrogen model on GitHub</a>
-              <p>~2.1% error in specific heat capacity <span>·</span> ~4.6% error in zero-point energy</p>
+              <p>The errors were about 2.1% for specific heat capacity and 4.6% for zero-point energy.</p>
             </div>
           </div>
         </div>
@@ -229,7 +231,7 @@
           <div class="lattice-art live-demo" data-demo="flow">
             <div class="live-canvas">
               <canvas tabindex="0" aria-label="Lattice comparison. Select a cell or use the arrow keys to follow it through the layers. Press Escape to clear."></canvas>
-              <div class="demo-placeholder">U(1) lattice · 8 × 8</div>
+              <div class="demo-placeholder">8 × 8 U(1) lattice</div>
             </div>
             <div class="cell-readout">Tap a square to follow it through the layers.</div>
             <div class="demo-controls">
@@ -280,7 +282,7 @@
           <div>
             <h3>Bag Finder</h3>
             <p>If you lost your suitcase at the airport, you could probably describe it, but you might not have a picture of it. I built a site that uses CLIP to match a description like “a black suitcase with a red ribbon” to photos of bags turned in to lost and found.</p>
-            <span class="award">3rd place · RidgeHacks 2025</span>
+            <span class="award">3rd place at RidgeHacks 2025</span>
           </div>
           <div class="bag-art" aria-hidden="true">
             <div></div>

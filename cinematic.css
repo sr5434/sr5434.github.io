@@ -30,7 +30,7 @@
 .physics .tag,.physics-links {
   border-color:#3c4439
 }
-.physics-heading p,.physics-links p,.physics .demo-note {
+.physics-copy,.physics-links p,.physics .demo-note {
   color:#adb5a4
 }
 .physics .text-link {
@@ -421,7 +421,7 @@ html:not(.motion-off) .flows .lattice-art:not(:focus-within) {
 .has-cloud .physics-heading { display: block; width: 45% }
 .has-cloud .physics-heading h2 { font-size: clamp(48px, 6vw, 88px); line-height: 1.02 }
 .has-cloud .physics-heading em { color: #ffb075 }
-.has-cloud .physics-heading p { max-width: 100%; width: 41ch; margin-top: 32px; color: #c8d0bf }
+.has-cloud .physics-copy { max-width: 100%; width: 41ch; margin-top: 32px; color: #c8d0bf }
 .has-cloud .density-link { align-self: flex-start }
 @media(min-height:620px) {
   html:not(.motion-off) .molecule-intro.has-cloud { min-height: 154svh }
@@ -438,7 +438,7 @@ html:not(.motion-off) .flows .lattice-art:not(:focus-within) {
 @media(max-width:800px) {
   .has-cloud .physics-heading { width: 100% }
   .has-cloud .physics-heading h2 { font-size: clamp(38px, 8vw, 60px); max-width: 19ch }
-  .has-cloud .physics-heading p { font-size: 15px; margin-top: 18px; width: 52ch }
+  .has-cloud .physics-copy { font-size: 15px; margin-top: 18px; width: 52ch }
   .has-cloud #density-film { top: auto; bottom: 20px; right: -4.5vw; width: 100vw; height: 43svh }
   .molecule-intro.has-cloud .molecule-shot { padding: 32px 0 calc(43svh + 20px) }
   .has-cloud .density-key { right: 50%; bottom: 12px; white-space: nowrap; font-size: 11px }

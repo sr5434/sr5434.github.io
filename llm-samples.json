@@ -1,42 +1,64 @@
 [
   {
     "prompt": "The derivative of x^2 is",
-    "generation": "The derivative of x^2 is 2x.\nThe derivative of x^3 is 3x^2.\nThe derivative of x^4 is 4x^3.\nThe derivative of x^5 is 5x^4.\nThe derivative of x^6 is 6x^5."
+    "generation": "The derivative of x^2 is 2x\nThe derivative of x^3 is 3x^2\nThe derivative of x^4 is 4x^3\nThe derivative of x^5 is 5x^4\nThe derivative of x^6 is 6x^5"
   },
   {
+    "label": "Factorial (iterative)",
     "prompt": "def factorial(n):\n",
-    "generation": "def factorial(n):\n\t\t\"\"\"\n\t\tCompute factorial of a number\n\t\t\"\"\"\n\t\tif(n==0):\n\t\t\treturn 1\n\t\telse:\n\t\t\treturn n*factorial(n-1)"
+    "generation": "def factorial(n):\n    fact = 1\n    for i in range(1, n + 1):\n        fact *= i\n    return fact\n\nprint(factorial(5))\n# 120"
   },
   {
-    "prompt": "The Pythagorean theorem states that",
-    "generation": "The Pythagorean theorem states that the sum of the squares of the legs of a right triangle is equal to the square of the hypotenuse (the side opposite to the right angle)."
+    "label": "Factorial (recursive)",
+    "prompt": "def factorial(n):\n",
+    "generation": "def factorial(n):\n    if n <= 1:\n        return 1\n    else:\n        return n * factorial(n-1)\n    \ndef main():\n    n = int(input('Enter a number: '))\n    print('The factorial of '+str(n)+' is: '+str(factorial(n)))\n    \nif __name__ == '__main__': main()"
   },
   {
     "prompt": "Newton's second law of motion states that",
-    "generation": "Newton's second law of motion states that the acceleration of an object due to a force is proportional to the force and inversely proportional to the mass of the object."
+    "generation": "Newton's second law of motion states that the sum of the forces acting on an object is equal to the object's mass times the acceleration of the object.\n\nThe formula for the acceleration of an object is acceleration = force / mass. The formula for the force of an object is force = mass * acceleration. The formula for the mass of an object is mass = force / acceleration."
   },
   {
-    "prompt": "In conclusion, the results suggest that",
-    "generation": "In conclusion, the results suggest that the study of self-awareness is a powerful tool for understanding how individuals and communities react to others’ situations. In addition, these findings provide a foundation for further research into the importance of self-awareness in promoting positive social interactions and healthy self-esteem."
+    "prompt": "The capital of France is",
+    "generation": "The capital of France is Paris. The capital of the United States is Washington, D.C. The capital of Canada is Ottawa, Canada. The capital of Mexico is Mexico City."
   },
   {
-    "prompt": "In machine learning, gradient descent is used to",
-    "generation": "In machine learning, gradient descent is used to learn the parameters of a neural network.\nA gradient descent algorithm works by calculating the gradient of a cost function."
-  },
-  {
-    "prompt": "DNA is composed of four nucleotide bases:",
-    "generation": "DNA is composed of four nucleotide bases: adenine (A), cytosine (C), guanine (G), and thymine (T)."
-  },
-  {
-    "prompt": "The three branches of the United States government are",
-    "generation": "The three branches of the United States government are the executive branch, the legislative branch, and the judicial branch. Each branch has its own distinct role and functions.\nThe executive branch is responsible for enforcing laws."
-  },
-  {
-    "prompt": "The Industrial Revolution transformed society by",
-    "generation": "The Industrial Revolution transformed society by providing jobs, building factories, and expanding the economy."
+    "prompt": "import numpy as np\n\n# Create a 3x3 identity matrix\n",
+    "generation": "import numpy as np\n\n# Create a 3x3 identity matrix\nA = np.array([[1, 0, 0],\n                    [0, 1, 0],\n                    [0, 0, 1]])"
   },
   {
     "prompt": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return",
     "generation": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)"
+  },
+  {
+    "prompt": "The Pythagorean theorem states that",
+    "generation": "The Pythagorean theorem states that the sum of the squares of the lengths of the legs of a right triangle is equal to the square of the length of the hypotenuse. The hypotenuse is the side opposite the right angle."
+  },
+  {
+    "prompt": "Artificial neural networks have many applications, including",
+    "generation": "Artificial neural networks have many applications, including image recognition, video classification, and sentiment analysis."
+  },
+  {
+    "prompt": "DNA is composed of four nucleotide bases:",
+    "generation": "DNA is composed of four nucleotide bases: adenine (A), thymine (T), guanine (G), and cytosine (C)."
+  },
+  {
+    "prompt": "The Second World War began in",
+    "generation": "The Second World War began in 1939, when Nazi Germany invaded Poland."
+  },
+  {
+    "prompt": "In machine learning, gradient descent is used to",
+    "generation": "In machine learning, gradient descent is used to find the best parameters for the model. The gradient descent optimizer (or gradient descent algorithm) is used to find the parameters that minimize the loss function."
+  },
+  {
+    "prompt": "The three branches of the United States government are",
+    "generation": "The three branches of the United States government are the executive, legislative, and judicial branches. The president is the head of the executive branch."
+  },
+  {
+    "prompt": "The probability of flipping three heads in a row is",
+    "generation": "The probability of flipping three heads in a row is 1/8."
+  },
+  {
+    "prompt": "In Python, a dictionary is a data structure that",
+    "generation": "In Python, a dictionary is a data structure that contains a collection of key-value pairs."
   }
 ]

@@ -147,8 +147,8 @@
         throw new Error('Invalid saved outputs');
       }
       samples = data;
-      samples.forEach(({prompt}, index) => {
-        picker.add(new Option(prompt.replace(/\s+/g, ' ').trim(), index));
+      samples.forEach(({prompt, label}, index) => {
+        picker.add(new Option(label || prompt.replace(/\s+/g, ' ').trim(), index));
       });
       picker.selectedIndex = Math.floor(Math.random() * samples.length);
       choose();
